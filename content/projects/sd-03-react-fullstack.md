@@ -5,15 +5,16 @@ summary: "A librarian's web app for the SD-02 Library API: sign in, then manage 
 
 ## Problem
 
-The [SD-02 Library API](sd-02-library-api.html) holds a library's books, members and loans, but a librarian can only reach it through its OpenAPI page. The aim of this project was a web app on top of that API: sign in once, then find, add, change and delete books and members, lend books and take them back. The app had to work against the real API, not a copy of it. It also had to stay usable when a request fails, the session ends, or the network is slow.
+The [SD-02 Library API](sd-02-library-api.html) holds a library's books, members and loans, but a librarian can only reach it through its OpenAPI page. The aim of this project was a web app on top of that API: sign in once, then find, add, change and delete books and members, lend books and take them back. The app had to work against the real API, not a copy of it. It also had to stay usable when a request fails, the session ends, or the network is slow. Version 1.1.0 adds an admin, who sees every librarian's change, can undo it, and manages the librarians, while SD-02 stays as it is.
 
 ## Approach
 
-- **One place for the signed-in user.** A reducer behind a React context holds the token, the username and when the session ends. Every change to the session (sign in, sign out, time out, token refused) goes through that one function, which is easy to test.
+- **One place for the signed-in user.** A reducer behind a React context holds the token, the username and when the session ends. Every change to the session (sign in, sign out, time out, token refused) goes through that one function, which is easy to test. The librarian and the admin each have their own session.
 - **A typed client for the API.** Every SD-02 endpoint has a typed function. Each failure becomes a readable message, and validation errors are shown next to the field they belong to.
 - **A short, safe session.** The token is kept in memory and in `sessionStorage`: a reload keeps the librarian signed in, closing the tab signs them out. The app signs out 20 minutes after sign-in, before the token's own 30 minutes run out.
 - **Screens that keep their place.** Each list has paging, search and a filter kept in the address, so a reload, a shared link or the Back button keeps them. Deleting and returning ask first, because neither can be undone.
-- **One command to run.** Docker Compose starts PostgreSQL, the published SD-02 image, the demo data and the app. nginx serves the app and passes `/api/` on to SD-02, so the browser talks to one address and the API needs no CORS settings.
+- **An admin service in front of SD-02.** A small Node service passes every request on to SD-02 unchanged, records each librarian's change with the row before and after, and answers the admin's own requests: the history, Revert, and the librarians. SD-02's published image needs no change.
+- **One command to run.** Docker Compose starts PostgreSQL, the published SD-02 image, the demo data, the admin service and the app. nginx serves the app and passes `/api/` on to the admin service, so the browser talks to one address and no API needs CORS settings.
 
 ## Execution instructions
 
@@ -29,13 +30,21 @@ Then open **http://localhost:8080** and sign in as `librarian` with the password
 
 **These sign-in values are for a local run only.** They come from `.env.example`; to change them, copy it to `.env` and edit the copy. `docker compose down` stops everything, and `docker compose down --volumes` also deletes the data.
 
+**The admin** is off until it has a username and password. Put them in a file named `.env` in the project folder (git ignores it), run `docker compose up` again and open http://localhost:8080/admin:
+
+```bash
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=choose-a-password-of-12-or-more-characters
+```
+
 ## Tech stack
 
 - **React 19** and **TypeScript 7**, built with **Vite**, with **React Router** for the pages.
 - **React Context with a reducer** for the signed-in user; no state library.
-- **Vitest** and **React Testing Library**, against a small fake of the SD-02 API.
+- The **admin service**: **Node 24** running TypeScript directly, with no framework; `pg` for PostgreSQL and `jose` for the tokens.
+- **Vitest** and **React Testing Library**, against a small fake API. The admin service is tested against a fake SD-02 with an in-memory database that keeps SD-02's rules.
 - **oxlint** with the React hooks rules, and `tsc` for the types.
-- **nginx** (unprivileged) in **Docker Compose**, with a strict content security policy, and **GitHub Actions** that runs the checks and then the whole stack.
+- **nginx** (unprivileged) in **Docker Compose**, with a strict content security policy, and **GitHub Actions** that runs the checks of the app and the admin service, then the whole stack.
 - The **SD-02 API** from its published image, `ghcr.io/vincevscode/sd-02-library-api:1.0.1`.
 
 ## Challenges and solutions
@@ -65,9 +74,10 @@ Lending a book: the book and the member are chosen by searching, and the due dat
 | Check | Result |
 |---|---|
 | Sign-in to sign-out against the real API | works in the browser, through nginx and in development |
-| Automated tests | 90 pass: the API client, the session, and every screen's loading, error and empty states |
-| Whole stack | `docker compose up` passes all 8 outside checks, locally and in CI |
-| Lint and types | oxlint and `tsc` with no warnings |
+| App tests | 128 pass: the API clients, the sessions, every screen's loading, error and empty states, and the admin pages |
+| Admin service tests | 44 pass: recording, reverting, the database's rules, librarians, and saving the data |
+| Whole stack | `docker compose up` passes all 15 outside checks, locally and in CI, including an admin who creates a librarian, sees their change and reverts it |
+| Lint and types | oxlint and `tsc` with no warnings, in the app and the admin service |
 
 ## What I learned
 
