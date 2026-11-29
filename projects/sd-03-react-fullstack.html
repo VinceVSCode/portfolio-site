@@ -34,7 +34,7 @@
   <p><a href="../projects/">&larr; All projects</a></p>
   <h1>React Full-Stack Mini App</h1>
   <p class="lead">A librarian&#39;s web app for the SD-02 Library API: sign in, then manage books, members and loans.</p>
-  <p class="status status-pending-quality-review">Pending quality review</p>
+  <p class="status status-complete">Complete</p>
   <ul class="tags" aria-label="Technologies">
     <li>React</li>
     <li>TypeScript</li>
@@ -45,14 +45,15 @@
 
   <div class="prose">
     <h2>Problem</h2>
-<p>The <a href="sd-02-library-api.html">SD-02 Library API</a> holds a library's books, members and loans, but a librarian can only reach it through its OpenAPI page. The aim of this project was a web app on top of that API: sign in once, then find, add, change and delete books and members, lend books and take them back. The app had to work against the real API, not a copy of it. It also had to stay usable when a request fails, the session ends, or the network is slow.</p>
+<p>The <a href="sd-02-library-api.html">SD-02 Library API</a> holds a library's books, members and loans, but a librarian can only reach it through its OpenAPI page. The aim of this project was a web app on top of that API: sign in once, then find, add, change and delete books and members, lend books and take them back. The app had to work against the real API, not a copy of it. It also had to stay usable when a request fails, the session ends, or the network is slow. Version 1.1.0 adds an admin, who sees every librarian's change, can undo it, and manages the librarians, while SD-02 stays as it is.</p>
 <h2>Approach</h2>
 <ul>
-<li><strong>One place for the signed-in user.</strong> A reducer behind a React context holds the token, the username and when the session ends. Every change to the session (sign in, sign out, time out, token refused) goes through that one function, which is easy to test.</li>
+<li><strong>One place for the signed-in user.</strong> A reducer behind a React context holds the token, the username and when the session ends. Every change to the session (sign in, sign out, time out, token refused) goes through that one function, which is easy to test. The librarian and the admin each have their own session.</li>
 <li><strong>A typed client for the API.</strong> Every SD-02 endpoint has a typed function. Each failure becomes a readable message, and validation errors are shown next to the field they belong to.</li>
 <li><strong>A short, safe session.</strong> The token is kept in memory and in <code>sessionStorage</code>: a reload keeps the librarian signed in, closing the tab signs them out. The app signs out 20 minutes after sign-in, before the token's own 30 minutes run out.</li>
 <li><strong>Screens that keep their place.</strong> Each list has paging, search and a filter kept in the address, so a reload, a shared link or the Back button keeps them. Deleting and returning ask first, because neither can be undone.</li>
-<li><strong>One command to run.</strong> Docker Compose starts PostgreSQL, the published SD-02 image, the demo data and the app. nginx serves the app and passes <code>/api/</code> on to SD-02, so the browser talks to one address and the API needs no CORS settings.</li>
+<li><strong>An admin service in front of SD-02.</strong> A small Node service passes every request on to SD-02 unchanged, records each librarian's change with the row before and after, and answers the admin's own requests: the history, Revert, and the librarians. SD-02's published image needs no change.</li>
+<li><strong>One command to run.</strong> Docker Compose starts PostgreSQL, the published SD-02 image, the demo data, the admin service and the app. nginx serves the app and passes <code>/api/</code> on to the admin service, so the browser talks to one address and no API needs CORS settings.</li>
 </ul>
 <h2>Execution instructions</h2>
 <p>There is no live demo. The app, the API and the database run on your own machine with Docker:</p>
@@ -62,23 +63,33 @@ docker compose up
 </code></pre>
 <p>Then open <strong>http://localhost:8080</strong> and sign in as <code>librarian</code> with the password <code>local-only-demo-password</code>. The demo data (12 books, 4 members, 4 loans) is loaded on the first run. The API's own page is at http://localhost:8000/docs.</p>
 <p><strong>These sign-in values are for a local run only.</strong> They come from <code>.env.example</code>; to change them, copy it to <code>.env</code> and edit the copy. <code>docker compose down</code> stops everything, and <code>docker compose down --volumes</code> also deletes the data.</p>
+<p><strong>The admin</strong> is off until it has a username and password. Put them in a file named <code>.env</code> in the project folder (git ignores it), run <code>docker compose up</code> again and open http://localhost:8080/admin:</p>
+<pre><code class="language-bash">ADMIN_USERNAME=admin
+ADMIN_PASSWORD=choose-a-password-of-12-or-more-characters
+</code></pre>
 <h2>Tech stack</h2>
 <ul>
 <li><strong>React 19</strong> and <strong>TypeScript 7</strong>, built with <strong>Vite</strong>, with <strong>React Router</strong> for the pages.</li>
 <li><strong>React Context with a reducer</strong> for the signed-in user; no state library.</li>
-<li><strong>Vitest</strong> and <strong>React Testing Library</strong>, against a small fake of the SD-02 API.</li>
+<li>The <strong>admin service</strong>: <strong>Node 24</strong> running TypeScript directly, with no framework; <code>pg</code> for PostgreSQL and <code>jose</code> for the tokens.</li>
+<li><strong>Vitest</strong> and <strong>React Testing Library</strong>, against a small fake API. The admin service is tested against a fake SD-02 with an in-memory database that keeps SD-02's rules.</li>
 <li><strong>oxlint</strong> with the React hooks rules, and <code>tsc</code> for the types.</li>
-<li><strong>nginx</strong> (unprivileged) in <strong>Docker Compose</strong>, with a strict content security policy, and <strong>GitHub Actions</strong> that runs the checks and then the whole stack.</li>
+<li><strong>nginx</strong> (unprivileged) in <strong>Docker Compose</strong>, with a strict content security policy, and <strong>GitHub Actions</strong> that runs the checks of the app and the admin service, then the whole stack.</li>
 <li>The <strong>SD-02 API</strong> from its published image, <code>ghcr.io/vincevscode/sd-02-library-api:1.0.1</code>.</li>
 </ul>
 <h2>Challenges and solutions</h2>
 <ul>
-<li><strong>Old answers replacing new ones.</strong> When a librarian moves quickly between pages or searches, a slow answer can arrive after a newer one. Each screen loads its data through one hook that cancels requests no longer needed, so an old answer never replaces a newer one.</li>
-<li><strong>A session timer that sleeps.</strong> A timer does not run while a laptop sleeps, so the session could outlive its 20 minutes. The app also checks the time whenever the tab becomes visible again.</li>
-<li><strong>A token the API refuses.</strong> If the API answers 401 to a request that carried a token, the app signs out, says why, and after the next sign-in returns the librarian to the page they were on.</li>
-<li><strong>Deep links behind nginx.</strong> Opening an address such as <code>/books/3/edit</code> directly failed at first, because the built files were linked relative to that address. They are now linked from the root, and nginx answers every page address with the app.</li>
-<li><strong>Security headers that disappeared.</strong> In nginx, a header set inside one location replaces those set for the whole server, so the content security policy was lost on the cached files. The cache time is now set with <code>expires</code>, which keeps the shared headers.</li>
-<li><strong>Publishing the API image.</strong> The first publish of the SD-02 image was refused at the last step. The package had to give the SD-02 repository write access, and be made public so anyone can pull it.</li>
+<li><strong>Lending a book that is already out.</strong> A book can only be on one open loan. The book list offers Lend only for books on the shelf, and the lend form searches only those. A book chosen through the address is tagged Available (green) or Loaned (orange); a loaned one cannot be lent, and the form links to its loan. If two librarians lend the same book at the same moment, SD-02 refuses the second loan and the form shows its message.</li>
+<li><strong>Loans that are only numbers.</strong> SD-02 answers a loan with a book id and a member id, which mean nothing to a librarian. The loans page fetches each book and member once and remembers them while the page is open, so the list shows titles and names. If one cannot be loaded, its number is shown instead.</li>
+<li><strong>Form errors next to the right field.</strong> Each form checks what it can before sending: required fields, lengths, a year from 1450 to 2100, a loan of 1 to 60 days. SD-02 checks again, and also what only it can, such as the ISBN's check digit. Its answer names the field of each problem, and the app shows each message under its field. A clash with other data, such as an ISBN or email already taken, is shown above the form in SD-02's own words.</li>
+<li><strong>Lists that keep their place.</strong> The search, the filter and the page are kept in the address, so a reload, a shared link or the Back button keeps them. Deleting the only book on the last page used to leave &quot;Page 2 of 1&quot; with &quot;There are no books yet&quot;. A page past the end now moves to the last page, and a search with no results says &quot;No books match.&quot;</li>
+<li><strong>Slow answers arriving late.</strong> When a librarian moves quickly between pages or searches, an older answer can arrive after a newer one. Each screen loads its data through one hook that cancels requests no longer needed, so an old answer never replaces a newer one.</li>
+<li><strong>A session that ends.</strong> A session lasts 20 minutes. A timer signs the librarian out, and because a sleeping laptop pauses timers, the time is also checked when the tab is shown again. If the API refuses the token, the app signs out and says why. After signing in again, the librarian returns to the page they were on.</li>
+<li><strong>Addresses that name nothing.</strong> An address such as <code>/books/abc/edit</code> used to show &quot;Please correct: book_id.&quot; with a Try again button that could not help. It now says the book was not found, with a button back to the books. Try again appears only when trying again can help: when the network or the API failed.</li>
+<li><strong>A history SD-02 does not keep.</strong> The admin needs to see every librarian's change, but SD-02 stores no history, and its published image was not to change. A small admin service now sits between the app and SD-02. For each change it reads the row before, passes the request on, then reads the row after, and adds both to its history.</li>
+<li><strong>Undoing a change safely.</strong> The admin's Revert writes the old values back to the database, but only if the item is still exactly as that change left it. Otherwise it is refused and says what changed since. The database's rules still apply: a deleted book cannot come back if another book now has its ISBN, and the admin is told so.</li>
+<li><strong>Disabling a librarian.</strong> SD-02 has no way to stop one user, and a token keeps working for 30 minutes. The admin service refuses a disabled librarian at sign-in, and also refuses the token they already hold.</li>
+<li><strong>Keeping the admin's data.</strong> The history is kept in memory. It is saved to a file after every change and when Docker stops the service, and loaded when it starts. Each save writes a new file and then renames it over the old one, so a crash never leaves half a file.</li>
 </ul>
 <h2>Results</h2>
 <p>The loans, with open, overdue and returned loans, each with its book and member:</p>
@@ -98,21 +109,25 @@ docker compose up
 <td>works in the browser, through nginx and in development</td>
 </tr>
 <tr>
-<td>Automated tests</td>
-<td>90 pass: the API client, the session, and every screen's loading, error and empty states</td>
+<td>App tests</td>
+<td>128 pass: the API clients, the sessions, every screen's loading, error and empty states, and the admin pages</td>
+</tr>
+<tr>
+<td>Admin service tests</td>
+<td>44 pass: recording, reverting, the database's rules, librarians, and saving the data</td>
 </tr>
 <tr>
 <td>Whole stack</td>
-<td><code>docker compose up</code> passes all 8 outside checks, locally and in CI</td>
+<td><code>docker compose up</code> passes all 15 outside checks, locally and in CI, including an admin who creates a librarian, sees their change and reverts it</td>
 </tr>
 <tr>
 <td>Lint and types</td>
-<td>oxlint and <code>tsc</code> with no warnings</td>
+<td>oxlint and <code>tsc</code> with no warnings, in the app and the admin service</td>
 </tr>
 </tbody>
 </table>
 <h2>What I learned</h2>
-<p>Coming soon.</p>
+<p>Learned how to connect an API to a web application. Communication between the two. About TypeScript and its functionality. The difference of service provider and router functions. The importance of Hooks and states. Testing CI/CD remains much the same in every application. The only vital change is what is considered a smoke test and what a generic one. Still much more to learn about front-end applications.</p>
 
   </div>
 
