@@ -71,4 +71,4 @@ Lending a book: the book and the member are chosen by searching, and the due dat
 
 ## What I learned
 
-Coming soon.
+Learned how to connect an API to a web application. Communication between the two. About TypeScript and its functionality. The difference of service provider and router functions. The importance of Hooks and states. Testing CI/CD remains much the same in every application. The only vital change is what is considered a smoke test and what a generic one. Still much more to learn about front-end applications.
