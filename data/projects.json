@@ -53,7 +53,7 @@
     "tags": ["React", "TypeScript", "State Management", "REST APIs", "Frontend Testing"],
     "featured": true,
     "caseStudy": true,
-    "status": "Pending quality review",
+    "status": "Complete",
     "thumbnail": "assets/img/projects/sd-03/thumbnail.png",
     "thumbnailAlt": "The app's book list: titles, authors, years and ISBNs, each book marked Available or On loan, with Lend, Edit and Delete buttons.",
     "repo": "sd-03-react-fullstack",
