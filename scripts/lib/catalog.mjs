@@ -19,11 +19,11 @@ export const TRACK_LABELS = {
 
 // Manifest status values, and the badge text shown on the site.
 // The badge colour comes from the text: "Complete" is green and
-// "First attempt" is gray (see .status-* in assets/css/site.css).
+// "Early Graduate" is gray (see .status-* in assets/css/site.css).
 export const STATUS_LABELS = {
   complete: "Complete",
   "in-progress": "In progress",
-  "first-attempt": "First attempt",
+  "first-attempt": "Early Graduate",
 };
 
 export const statusLabel = (status) =>

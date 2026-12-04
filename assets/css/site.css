@@ -19,8 +19,8 @@
   --color-pending-text: #5c4300;
   --color-complete-bg: #dcf5e3;
   --color-complete-text: #14532d;
-  --color-first-attempt-bg: #e7eaef;
-  --color-first-attempt-text: #374151;
+  --color-early-graduate-bg: #e7eaef;
+  --color-early-graduate-text: #374151;
   --radius: 8px;
   --max-width: 68rem;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -256,9 +256,9 @@ main.wrap {
 }
 
 /* Earlier work, from before the planned projects, is gray. */
-.status-first-attempt {
-  background: var(--color-first-attempt-bg);
-  color: var(--color-first-attempt-text);
+.status-early-graduate {
+  background: var(--color-early-graduate-bg);
+  color: var(--color-early-graduate-text);
 }
 
 .empty {

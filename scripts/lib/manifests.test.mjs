@@ -250,14 +250,14 @@ describe("mergeCatalog", () => {
     );
     assert.deepEqual(cards.map((card) => card.slug), ["ml-02", "newer", "older"]);
     assert.equal(cards[0].category, "Machine learning");
-    assert.equal(cards[1].status, "First attempt");
+    assert.equal(cards[1].status, "Early Graduate");
     assert.equal(cards[1].featured, false);
     assert.equal(cards[1].caseStudy, false);
   });
 
   test("status labels", () => {
     assert.equal(statusLabel("complete"), "Complete");
-    assert.equal(statusLabel("first-attempt"), "First attempt");
+    assert.equal(statusLabel("first-attempt"), "Early Graduate");
     assert.equal(statusLabel("on-hold"), "On hold");
   });
 });
