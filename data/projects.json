@@ -60,6 +60,21 @@
     "codeUrl": "https://github.com/VinceVSCode/sd-03-react-fullstack"
   },
   {
+    "slug": "ml-03-sentiment-transformer",
+    "id": "ml-03",
+    "title": "Sentiment Analysis with a Fine-Tuned Transformer",
+    "summary": "Sentiment of film review sentences on SST-2: a TF-IDF baseline against a fine-tuned DistilBERT, with a local Gradio demo.",
+    "category": "Machine learning",
+    "tags": ["NLP", "Hugging Face Transformers", "Fine-Tuning", "Tokenization", "Text Classification", "Evaluation Metrics"],
+    "featured": true,
+    "caseStudy": true,
+    "status": "Complete",
+    "thumbnail": "assets/img/projects/ml-03/thumbnail.png",
+    "thumbnailAlt": "The demo page: the sentence \"A warm, funny film with a cast that clearly enjoyed making it.\" is judged positive, 100%.",
+    "repo": "ml-03-sentiment-transformer",
+    "codeUrl": "https://github.com/VinceVSCode/ml-03-sentiment-transformer"
+  },
+  {
     "slug": "placeholder-project-one",
     "hidden": true,
     "title": "[PROJECT ONE TITLE]",
