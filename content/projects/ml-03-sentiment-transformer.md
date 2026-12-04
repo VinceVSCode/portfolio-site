@@ -85,4 +85,4 @@ The demo reads the verdict after the *but*. Its confidence is not calibrated, th
 
 ## What I learned
 
-Coming soon.
+In this project, I learned different data cleaning approaches. Instead of deleting data, sometimes it's beneficial to format them. Error analysis and improvements. Refreshed my knowledge on model training the epochs, the weights, the batch sizes as well as the optimization algorithms. Fine tuning an already trained model and the parameters (such as learning rate) in order to not completely change the existing weights. About BERT, using Gradio and importing from Hugging Face. As any other model, analyse the outputs, before and after changing the workflow and implementing the different workflows. Compare metrics and results. It is amazing how a model can learn to understand human speech but so far away from understanding 'tone', 'irony' and 'sarcasm'.
