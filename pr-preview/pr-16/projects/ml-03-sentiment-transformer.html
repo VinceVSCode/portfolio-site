@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <title>Sentiment Analysis with a Fine-Tuned Transformer | Themis Sarafidis</title>
+  <meta name="description" content="Sentiment of film review sentences on SST-2: a TF-IDF baseline against a fine-tuned DistilBERT, with a local Gradio demo.">
+  <meta property="og:title" content="Sentiment Analysis with a Fine-Tuned Transformer | Themis Sarafidis">
+  <meta property="og:description" content="Sentiment of film review sentences on SST-2: a TF-IDF baseline against a fine-tuned DistilBERT, with a local Gradio demo.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Themis Sarafidis">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-name" href="../">Themis Sarafidis</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="../">Home</a></li>
+          <li><a href="../projects/">Projects</a></li>
+          <li><a href="../demos/">Demos</a></li>
+          <li><a href="../assets/files/themis-sarafidis-cv.pdf" download>CV (PDF)</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <article class="case-study">
+  <p><a href="../projects/">&larr; All projects</a></p>
+  <h1>Sentiment Analysis with a Fine-Tuned Transformer</h1>
+  <p class="lead">Sentiment of film review sentences on SST-2: a TF-IDF baseline against a fine-tuned DistilBERT, with a local Gradio demo.</p>
+  <p class="status status-complete">Complete</p>
+  <ul class="tags" aria-label="Technologies">
+    <li>NLP</li>
+    <li>Hugging Face Transformers</li>
+    <li>Fine-Tuning</li>
+    <li>Tokenization</li>
+    <li>Text Classification</li>
+    <li>Evaluation Metrics</li>
+  </ul>
+
+  <div class="prose">
+    <h2>Problem</h2>
+<p>Is a sentence from a film review positive or negative? The aim was to follow a text classification problem from raw text to a fine-tuned transformer: how a pretrained model turns words into tokens, how it is fine-tuned for a task, and how far it gets past a classic word-count baseline. Everything had to train on a laptop CPU.</p>
+<p>The data is SST-2, the Stanford Sentiment Treebank with two labels: 67,349 labeled training phrases and 872 labeled validation sentences, taken from Rotten Tomatoes reviews. The test labels are hidden, so the validation sentences are the test set here. The dataset's authors state no licence, so it is downloaded at run time and is not part of the repository.</p>
+<h2>Approach</h2>
+<ol>
+<li><strong>Sample</strong> 4,000 of the training phrases at random, with a fixed seed. Both models learn from the same sample, so the comparison is fair.</li>
+<li><strong>Baseline:</strong> a cleaning step writes out contractions (<em>does n't</em> becomes <em>does not</em>). Then TF-IDF turns each sentence into weights for its words and word pairs, and logistic regression learns a weight per word. A second baseline learns from all 67,349 phrases, to show what more data does for it.</li>
+<li><strong>Tokenize:</strong> DistilBERT's tokenizer splits each sentence into pieces from a 30,522-entry vocabulary and adds the special tokens <code>[CLS]</code> and <code>[SEP]</code>. Sentences are cut at 64 tokens, and each batch is padded only to its longest sentence.</li>
+<li><strong>Fine-tune</strong> the pretrained <code>distilbert-base-uncased</code> with two new layers on top for the two classes. All its weights are trained for two epochs in a plain PyTorch loop: AdamW, a warm-up and linear decay of the learning rate, and gradient clipping.</li>
+<li><strong>Evaluate</strong> the three models on the 872 test sentences: precision, recall, F1 and accuracy, the confusion matrices, and an error analysis of the sentences each model gets wrong.</li>
+<li><strong>Demo:</strong> a Gradio page loads the fine-tuned model and answers one sentence at a time, with how sure it is.</li>
+</ol>
+<h2>Execution instructions</h2>
+<p>There is no live demo. The model is trained on your own machine, and the demo runs there.</p>
+<p><strong>With Docker</strong> (no Python needed):</p>
+<pre><code class="language-bash">git clone https://github.com/VinceVSCode/ml-03-sentiment-transformer.git
+cd ml-03-sentiment-transformer
+docker compose up
+</code></pre>
+<p>The first time, this builds the image (about 2 GB), downloads SST-2 (3 MB) and DistilBERT (270 MB), and trains for about 20 to 25 minutes on a 2-core laptop CPU. Then the demo opens at <strong>http://127.0.0.1:7860</strong>. Later runs find the saved model and open the demo in seconds.</p>
+<p><strong>With Python</strong> (3.12 or newer), in the cloned project folder:</p>
+<pre><code class="language-bash">python -m venv .venv
+.venv\Scripts\Activate.ps1   # macOS or Linux: source .venv/bin/activate
+pip install -e .
+python scripts/train.py
+python scripts/demo.py
+</code></pre>
+<p><code>train.py</code> trains both models and writes the scores, the figure and the list of mistakes to <code>reports/</code>. <code>demo.py</code> opens the demo at the same address. On Linux, install the CPU build of PyTorch first, as the project README shows.</p>
+<h2>Tech stack</h2>
+<ul>
+<li><strong>Python</strong>, <strong>PyTorch</strong> and <strong>Hugging Face Transformers</strong> for DistilBERT, its tokenizer and the fine-tuning; the <strong><code>datasets</code></strong> library for SST-2.</li>
+<li><strong>scikit-learn</strong> for the baseline and the metrics, and <strong>Matplotlib</strong> for the figure.</li>
+<li><strong>Gradio</strong> for the demo page.</li>
+<li><strong><code>pytest</code></strong> and <strong><code>ruff</code></strong>: 156 tests that download nothing. They use a few made-up sentences, a tokenizer built from a word list and a tiny DistilBERT with random weights.</li>
+<li><strong>Docker</strong> and <strong>Docker Compose</strong>: one command trains, then opens the demo.</li>
+</ul>
+<h2>Challenges and solutions</h2>
+<ul>
+<li><strong>Training on a laptop CPU.</strong> Fine-tuning on all 67,349 phrases would take hours on two cores. The run uses a sample of 4,000 phrases, two epochs, at most 64 tokens per sentence, and batches padded only to their longest sentence: 500 steps in about 19 minutes. Every setting is in one file, so a GPU run on all the phrases changes a few values.</li>
+<li><strong>A fair comparison.</strong> Both models learn from the same sample and are scored on the same 872 sentences, on which nothing was tuned. The second baseline, trained on all the phrases, shows how far more data takes the simple model.</li>
+<li><strong>A baseline that could not see <em>n't</em>.</strong> scikit-learn's default tokenizer keeps only words of two or more letters, and SST-2 writes <em>isn't</em> as <em>is n't</em>, so the baseline never saw the most common negation. A cleaning step (version 1.1) writes out <em>n't</em>, <em>'re</em>, <em>'ve</em>, <em>'ll</em> and <em>'m</em> before TF-IDF. <em>'s</em> and <em>'d</em> stay, since each has more than one meaning. The step adds about one F1 point (0.782 to 0.793). DistilBERT's own tokenizer already keeps <em>n't</em>, so its text is not cleaned.</li>
+<li><strong>A stopped run.</strong> Stopping the training with Ctrl+C, or stopping the Docker container, saves the model as it is in a separate <code>-interrupted</code> folder. Every save is written there first and renamed only when whole, so a half-written model never passes for a complete one. The demo uses only the model of a complete run.</li>
+<li><strong>Tests without the real model.</strong> The pretrained model is 270 MB. The tests build a tiny DistilBERT with random weights and switch off the network to Hugging Face, yet still check fine-tuning (the tiny model learns the made-up sentences), saving, a stopped run, the demo page and both scripts.</li>
+<li><strong>A dataset without a licence.</strong> SST-2's authors state none, so the data is downloaded at run time, the full list of misclassified sentences stays on the user's machine, and the error analysis quotes only a few sentences.</li>
+</ul>
+<h2>Results</h2>
+<p><strong>These numbers come from a short CPU run:</strong> 4,000 of the 67,349 training phrases, two epochs, about 20 minutes on two threads of a 2-core laptop CPU. A GPU run on all the phrases should score higher.</p>
+<p><img src="../assets/img/projects/ml-03/results.png" alt="Bars of precision, recall, F1 and accuracy for the three models on 872 test sentences, with the fine-tuned DistilBERT highest on all four, and the three confusion matrices."></p>
+<p>On the 872 test sentences, which no model saw while training:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Trained on</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TF-IDF + logistic regression</td>
+<td>4,000 phrases</td>
+<td>0.750</td>
+<td>0.840</td>
+<td>0.793</td>
+<td>0.776</td>
+</tr>
+<tr>
+<td>TF-IDF + logistic regression</td>
+<td>all 67,349 phrases</td>
+<td>0.807</td>
+<td>0.865</td>
+<td>0.835</td>
+<td>0.826</td>
+</tr>
+<tr>
+<td>Fine-tuned DistilBERT</td>
+<td>4,000 phrases</td>
+<td>0.890</td>
+<td>0.878</td>
+<td>0.884</td>
+<td>0.883</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>On the same 4,000 phrases, fine-tuning beats the baseline by 9 F1 points. It also beats the baseline that learned from 17 times as much data.</li>
+<li>The baseline leans positive: it calls 124 of the 428 negative sentences positive. DistilBERT's mistakes are balanced: 48 negative sentences called positive, 54 positive ones negative.</li>
+<li>DistilBERT fixes 146 of the baseline's 195 mistakes and makes 53 of its own. Negation and <em>but</em> trip the baseline, which counts <em>not</em> against a sentence even where it turns a complaint into praise. Sarcasm, horror films praised as <em>creepy</em> or <em>scary</em>, and comparisons trip DistilBERT. Some labels are open to dispute, so no model can reach 100%.</li>
+</ul>
+<p><img src="../assets/img/projects/ml-03/demo.png" alt="The demo page: the sentence &quot;Not as bad as I expected, but I would not watch it again.&quot; is judged negative, 93%, against 7% positive."></p>
+<p>The demo reads the verdict after the <em>but</em>. Its confidence is not calibrated, though: the model often says 99% when it is wrong.</p>
+<h2>What I learned</h2>
+<p>In this project, I learned different data cleaning approaches. Instead of deleting data, sometimes it's beneficial to format them. Error analysis and improvements. Refreshed my knowledge on model training the epochs, the weights, the batch sizes as well as the optimization algorithms. Fine tuning an already trained model and the parameters (such as learning rate) in order to not completely change the existing weights. About BERT, using Gradio and importing from Hugging Face. As any other model, analyse the outputs, before and after changing the workflow and implementing the different workflows. Compare metrics and results. It is amazing how a model can learn to understand human speech but so far away from understanding 'tone', 'irony' and 'sarcasm'.</p>
+
+  </div>
+
+  <ul class="card-links case-study-links">
+    <li><a href="../projects/">Back to all projects</a></li>
+    <li><a href="https://github.com/VinceVSCode/ml-03-sentiment-transformer" target="_blank" rel="noopener noreferrer">Source repository<span class="visually-hidden">: Sentiment Analysis with a Fine-Tuned Transformer</span></a></li>
+  </ul>
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; Themis Sarafidis. Code licence: MIT. Content licence: CC BY 4.0.</p>
+      <p>This site uses no trackers and no analytics.</p>
+    </div>
+  </footer>
+  <script type="module" src="../assets/js/lightbox.js"></script>
+</body>
+</html>
