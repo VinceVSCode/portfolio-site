@@ -99,7 +99,7 @@ The cards come from two places, merged at build time (`data/catalog.js`):
 
 To add a project: give its repository a valid `portfolio.json` and the topic `portfolio-project`. It appears after the next rebuild: every push to `main`, once a day, or straight away with **Actions > Deploy > Run workflow** on GitHub.
 
-The manifest's `status` sets the badge for projects without an entry: `complete` (green), `in-progress` (yellow), `first-attempt` (gray, used for earlier work).
+The manifest's `status` sets the badge for projects without an entry: `complete` (green), `in-progress` (yellow), `first-attempt` (gray, shown as "Early Graduate", used for earlier work).
 
 If GitHub cannot be reached or rate-limits the build, the build uses the last saved copy (in `.cache/`, not committed) or `data/projects.json` alone, and never fails. Locally, a saved copy is reused for one hour. GitHub allows 60 anonymous requests an hour and a build makes about 15; to build more often, run `GITHUB_TOKEN=$(gh auth token) npm run check`, or set `MANIFESTS=off` to skip GitHub. The token is only sent to `api.github.com` and is never written to a file.
 
