@@ -36,7 +36,8 @@
 
 /* Dark themes. The charcoal, mint, magenta and yellow follow magnito.bg. */
 [data-theme="mint"],
-[data-theme="magenta"] {
+[data-theme="magenta"],
+[data-theme="amber"] {
   --color-bg: #1f2024;
   --color-surface: #2a2b30;
   --color-text: #e5e5e5;
@@ -68,6 +69,40 @@
   --smoke-1: 255, 79, 216;
   --smoke-2: 56, 244, 178;
   --smoke-3: 255, 216, 77;
+}
+
+[data-theme="amber"] {
+  --color-accent: #ffd84d;
+  --color-accent-dark: #ffe58f;
+  --cursor-ring: #ffd84d;
+  --smoke-1: 255, 216, 77;
+  --smoke-2: 255, 79, 216;
+  --smoke-3: 56, 244, 178;
+}
+
+/* Two more Day themes. They change the background tint, the accent and the
+   smoke; everything else is inherited from Daylight (the :root values). */
+[data-theme="blush"] {
+  --color-bg: #f6f0f4;
+  --color-muted: #5a5560;
+  --color-accent: #b0138f;
+  --color-accent-dark: #7d0e66;
+  --color-border: #dcd0d8;
+  --smoke-1: 176, 19, 143;
+  --smoke-2: 10, 125, 88;
+  --smoke-3: 224, 160, 0;
+}
+
+[data-theme="sunrise"] {
+  --color-bg: #f8f4e8;
+  --color-surface: #fffdf7;
+  --color-muted: #5b5646;
+  --color-accent: #8a5a00;
+  --color-accent-dark: #5f3e00;
+  --color-border: #ddd3b8;
+  --smoke-1: 224, 160, 0;
+  --smoke-2: 176, 19, 143;
+  --smoke-3: 10, 125, 88;
 }
 
 /* Base: a simple reset so padding and borders do not change element widths. */
