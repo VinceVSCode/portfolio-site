@@ -7,23 +7,67 @@
  * "Header and footer", "Cards" and "Projects page".
  */
 :root {
-  /* Colour palette. "pending" and "complete" are the yellow and green badges. */
-  --color-bg: #ffffff;
-  --color-surface: #f4f6f9;
-  --color-text: #1a1f2b;
-  --color-muted: #4a5568;
-  --color-accent: #0b5cad;
-  --color-accent-dark: #084887;
-  --color-border: #c9d1dc;
-  --color-pending-bg: #fff4d6;
+  /* Colour palette (the "Daylight" theme, also the fallback without JavaScript).
+     "pending" and "complete" are the yellow and green badges. Other themes
+     override these values in the [data-theme] blocks right after this one. */
+  --color-bg: #f3f3f1;
+  --color-surface: #ffffff;
+  --color-text: #1f2024;
+  --color-muted: #52545b;
+  --color-accent: #0a7d58;
+  --color-accent-dark: #065c40;
+  --color-border: #d3d4d8;
+  --color-pending-bg: #fff1c2;
   --color-pending-text: #5c4300;
-  --color-complete-bg: #dcf5e3;
-  --color-complete-text: #14532d;
-  --color-early-graduate-bg: #e7eaef;
-  --color-early-graduate-text: #374151;
+  --color-complete-bg: #d6f7e8;
+  --color-complete-text: #0b4d36;
+  --color-early-graduate-bg: #e1e2e6;
+  --color-early-graduate-text: #333436;
+  --on-accent: #ffffff; /* text on a filled accent button */
+  --cursor-ring: #1f2024; /* hover ring colour */
+  --smoke-1: 10, 125, 88; /* smoke trail colours, as R, G, B */
+  --smoke-2: 214, 51, 170;
+  --smoke-3: 224, 160, 0;
   --radius: 8px;
   --max-width: 68rem;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+/* Dark themes. The charcoal, mint, magenta and yellow follow magnito.bg. */
+[data-theme="mint"],
+[data-theme="magenta"] {
+  --color-bg: #1f2024;
+  --color-surface: #2a2b30;
+  --color-text: #e5e5e5;
+  --color-muted: #a9abb2;
+  --color-border: #3d3e44;
+  --color-pending-bg: #3b3418;
+  --color-pending-text: #ffd84d;
+  --color-complete-bg: #12372b;
+  --color-complete-text: #38f4b2;
+  --color-early-graduate-bg: #333436;
+  --color-early-graduate-text: #e5e5e5;
+  --on-accent: #1f2024;
+  color-scheme: dark;
+}
+
+[data-theme="mint"] {
+  --color-accent: #38f4b2;
+  --color-accent-dark: #8dffd6;
+  --cursor-ring: #38f4b2;
+  --smoke-1: 56, 244, 178;
+  --smoke-2: 255, 79, 216;
+  --smoke-3: 255, 216, 77;
+}
+
+[data-theme="magenta"] {
+  --color-accent: #ff4fd8;
+  --color-accent-dark: #ff93e8;
+  --cursor-ring: #ff4fd8;
+  --smoke-1: 255, 79, 216;
+  --smoke-2: 56, 244, 178;
+  --smoke-3: 255, 216, 77;
 }
 
 /* Base: a simple reset so padding and borders do not change element widths. */
@@ -113,14 +157,14 @@ main.wrap {
   top: -4rem;
   padding: 0.5rem 1rem;
   background: var(--color-text);
-  color: #ffffff;
+  color: var(--color-bg);
   border-radius: var(--radius);
   z-index: 10;
 }
 
 .skip-link:focus {
   top: 0.5rem;
-  color: #ffffff;
+  color: var(--color-bg);
 }
 
 /* Header and footer */
@@ -199,7 +243,7 @@ main.wrap {
   border: 2px solid var(--color-accent);
   border-radius: var(--radius);
   background: var(--color-accent);
-  color: #ffffff;
+  color: var(--on-accent);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
@@ -209,7 +253,7 @@ main.wrap {
 .button:hover {
   background: var(--color-accent-dark);
   border-color: var(--color-accent-dark);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .button-secondary {
@@ -412,7 +456,7 @@ main.wrap {
 /* The selected filter button is shown filled in. Set by assets/js/filters.js. */
 .filter-button[aria-pressed="true"] {
   background: var(--color-accent);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .repo-list {
