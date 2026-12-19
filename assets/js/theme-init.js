@@ -8,7 +8,7 @@
   } catch (e) {
     // Storage is blocked: fall back to the system setting.
   }
-  if (theme !== "mint" && theme !== "magenta" && theme !== "daylight") {
+  if (!["mint", "magenta", "amber", "daylight", "blush", "sunrise"].includes(theme)) {
     theme = matchMedia("(prefers-color-scheme: dark)").matches ? "mint" : "daylight";
   }
   document.documentElement.dataset.theme = theme;

@@ -1,7 +1,7 @@
 // Apply the saved theme (same rule as assets/js/theme-init.js).
 try {
   const saved = localStorage.getItem("theme");
-  document.documentElement.dataset.theme = ["mint", "magenta", "daylight"].includes(saved)
+  document.documentElement.dataset.theme = ["mint", "magenta", "amber", "daylight", "blush", "sunrise"].includes(saved)
     ? saved
     : matchMedia("(prefers-color-scheme: dark)").matches ? "mint" : "daylight";
 } catch {

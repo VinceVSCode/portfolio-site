@@ -682,12 +682,14 @@ html:has(.lightbox[open]) {
 }
 
 [data-theme="mint"] .icon-sun,
-[data-theme="magenta"] .icon-sun {
+[data-theme="magenta"] .icon-sun,
+[data-theme="amber"] .icon-sun {
   display: block;
 }
 
 [data-theme="mint"] .icon-moon,
-[data-theme="magenta"] .icon-moon {
+[data-theme="magenta"] .icon-moon,
+[data-theme="amber"] .icon-moon {
   display: none;
 }
 
@@ -797,9 +799,24 @@ html:has(.lightbox[open]) {
   --sw-accent: #ff4fd8;
 }
 
+.theme-swatch[data-theme-choice="amber"] {
+  --sw-bg: #1f2024;
+  --sw-accent: #ffd84d;
+}
+
 .theme-swatch[data-theme-choice="daylight"] {
   --sw-bg: #f3f3f1;
   --sw-accent: #0a7d58;
+}
+
+.theme-swatch[data-theme-choice="blush"] {
+  --sw-bg: #f6f0f4;
+  --sw-accent: #b0138f;
+}
+
+.theme-swatch[data-theme-choice="sunrise"] {
+  --sw-bg: #f8f4e8;
+  --sw-accent: #8a5a00;
 }
 
 .theme-swatch[aria-pressed="true"] {

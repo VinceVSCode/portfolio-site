@@ -1,7 +1,14 @@
 // Theme switcher in the header. Clicking the button flips between dark and
 // light. Hovering (or keyboard focus) opens a menu to pick a theme directly.
 // The choice is saved in localStorage; theme-init.js applies it on the next page.
-const THEMES = { mint: "dark", magenta: "dark", daylight: "light" };
+const THEMES = {
+  mint: "dark",
+  magenta: "dark",
+  amber: "dark",
+  daylight: "light",
+  blush: "light",
+  sunrise: "light",
+};
 const root = document.documentElement;
 const wrapper = document.querySelector(".theme-switch");
 
