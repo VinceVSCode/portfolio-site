@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-A1egT/s7OS6cpT40hkKQTFEdqR0vV/D42Qse7fv4cpo='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-q20xq+QIN4r99+m67TRN/jJRDpfOZE7qKkvpyzAeVIw='">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex">
   <title>Page not found | Themis Sarafidis</title>
@@ -18,7 +18,9 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="site-name" href="./">Themis Sarafidis</a>
+      <div class="brand">
+        <a class="site-name" href="./">Themis Sarafidis</a>
+      </div>
       <nav aria-label="Main">
         <ul class="nav-list">
           <li><a href="./">Home</a></li>
@@ -43,7 +45,17 @@
       <p>This site uses no trackers and no analytics.</p>
     </div>
   </footer>
-  <script>// 404.html can be served at any URL depth, so its relative links may not
+  <script>// Apply the saved theme (same rule as assets/js/theme-init.js).
+try {
+  const saved = localStorage.getItem("theme");
+  document.documentElement.dataset.theme = ["mint", "magenta", "amber", "daylight", "blush", "sunrise"].includes(saved)
+    ? saved
+    : matchMedia("(prefers-color-scheme: dark)").matches ? "mint" : "daylight";
+} catch {
+  // Storage is blocked: keep the default theme.
+}
+
+// 404.html can be served at any URL depth, so its relative links may not
 // resolve. Walk up the path until the site root marker is found, then point
 // the page's base URL at it.
 (async () => {

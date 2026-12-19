@@ -12,12 +12,39 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Themis Sarafidis">
   <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/theme-init.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="site-name" href="../">Themis Sarafidis</a>
+      <div class="brand">
+        <div class="theme-switch" hidden>
+          <button type="button" class="theme-toggle" aria-describedby="theme-menu-title">
+            <span class="visually-hidden theme-toggle-label">Switch theme</span>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
+          </button>
+          <div class="theme-menu" role="group" aria-labelledby="theme-menu-title">
+            <p class="theme-menu-title" id="theme-menu-title">Select theme</p>
+            <div class="theme-tabs" role="tablist" aria-label="Mode">
+              <button type="button" role="tab" class="theme-tab" id="theme-tab-dark" data-theme-tab="dark" aria-controls="theme-panel-dark" aria-selected="false">Dark</button>
+              <button type="button" role="tab" class="theme-tab" id="theme-tab-light" data-theme-tab="light" aria-controls="theme-panel-light" aria-selected="false">Day</button>
+            </div>
+            <ul class="theme-options" role="tabpanel" id="theme-panel-dark" aria-labelledby="theme-tab-dark" data-theme-panel="dark">
+              <li><button type="button" class="theme-swatch" data-theme-choice="mint" data-name="Mint" aria-label="Mint, dark" aria-pressed="false"></button></li>
+              <li><button type="button" class="theme-swatch" data-theme-choice="magenta" data-name="Magenta" aria-label="Magenta, dark" aria-pressed="false"></button></li>
+              <li><button type="button" class="theme-swatch" data-theme-choice="amber" data-name="Amber" aria-label="Amber, dark" aria-pressed="false"></button></li>
+            </ul>
+            <ul class="theme-options" role="tabpanel" id="theme-panel-light" aria-labelledby="theme-tab-light" data-theme-panel="light" hidden>
+              <li><button type="button" class="theme-swatch" data-theme-choice="daylight" data-name="Daylight" aria-label="Daylight, light" aria-pressed="false"></button></li>
+              <li><button type="button" class="theme-swatch" data-theme-choice="blush" data-name="Blush" aria-label="Blush, light" aria-pressed="false"></button></li>
+              <li><button type="button" class="theme-swatch" data-theme-choice="sunrise" data-name="Sunrise" aria-label="Sunrise, light" aria-pressed="false"></button></li>
+            </ul>
+          </div>
+        </div>
+        <a class="site-name" href="../">Themis Sarafidis</a>
+      </div>
       <nav aria-label="Main">
         <ul class="nav-list">
           <li><a href="../">Home</a></li>
@@ -43,5 +70,8 @@
     </div>
   </footer>
   <script type="module" src="../assets/js/lightbox.js"></script>
+  <script type="module" src="../assets/js/theme-switch.js"></script>
+  <script type="module" src="../assets/js/hover-cursor.js"></script>
+  <script type="module" src="../assets/js/smoke-trail.js"></script>
 </body>
 </html>

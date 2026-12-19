@@ -7,23 +7,102 @@
  * "Header and footer", "Cards" and "Projects page".
  */
 :root {
-  /* Colour palette. "pending" and "complete" are the yellow and green badges. */
-  --color-bg: #ffffff;
-  --color-surface: #f4f6f9;
-  --color-text: #1a1f2b;
-  --color-muted: #4a5568;
-  --color-accent: #0b5cad;
-  --color-accent-dark: #084887;
-  --color-border: #c9d1dc;
-  --color-pending-bg: #fff4d6;
+  /* Colour palette (the "Daylight" theme, also the fallback without JavaScript).
+     "pending" and "complete" are the yellow and green badges. Other themes
+     override these values in the [data-theme] blocks right after this one. */
+  --color-bg: #f3f3f1;
+  --color-surface: #ffffff;
+  --color-text: #1f2024;
+  --color-muted: #52545b;
+  --color-accent: #0a7d58;
+  --color-accent-dark: #065c40;
+  --color-border: #d3d4d8;
+  --color-pending-bg: #fff1c2;
   --color-pending-text: #5c4300;
-  --color-complete-bg: #dcf5e3;
-  --color-complete-text: #14532d;
-  --color-early-graduate-bg: #e7eaef;
-  --color-early-graduate-text: #374151;
+  --color-complete-bg: #d6f7e8;
+  --color-complete-text: #0b4d36;
+  --color-early-graduate-bg: #e1e2e6;
+  --color-early-graduate-text: #333436;
+  --on-accent: #ffffff; /* text on a filled accent button */
+  --cursor-ring: #1f2024; /* hover ring colour */
+  --smoke-1: 10, 125, 88; /* smoke trail colours, as R, G, B */
+  --smoke-2: 214, 51, 170;
+  --smoke-3: 224, 160, 0;
   --radius: 8px;
   --max-width: 68rem;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+/* Dark themes. The charcoal, mint, magenta and yellow follow magnito.bg. */
+[data-theme="mint"],
+[data-theme="magenta"],
+[data-theme="amber"] {
+  --color-bg: #1f2024;
+  --color-surface: #2a2b30;
+  --color-text: #e5e5e5;
+  --color-muted: #a9abb2;
+  --color-border: #3d3e44;
+  --color-pending-bg: #3b3418;
+  --color-pending-text: #ffd84d;
+  --color-complete-bg: #12372b;
+  --color-complete-text: #38f4b2;
+  --color-early-graduate-bg: #333436;
+  --color-early-graduate-text: #e5e5e5;
+  --on-accent: #1f2024;
+  color-scheme: dark;
+}
+
+[data-theme="mint"] {
+  --color-accent: #38f4b2;
+  --color-accent-dark: #8dffd6;
+  --cursor-ring: #38f4b2;
+  --smoke-1: 56, 244, 178;
+  --smoke-2: 255, 79, 216;
+  --smoke-3: 255, 216, 77;
+}
+
+[data-theme="magenta"] {
+  --color-accent: #ff4fd8;
+  --color-accent-dark: #ff93e8;
+  --cursor-ring: #ff4fd8;
+  --smoke-1: 255, 79, 216;
+  --smoke-2: 56, 244, 178;
+  --smoke-3: 255, 216, 77;
+}
+
+[data-theme="amber"] {
+  --color-accent: #ffd84d;
+  --color-accent-dark: #ffe58f;
+  --cursor-ring: #ffd84d;
+  --smoke-1: 255, 216, 77;
+  --smoke-2: 255, 79, 216;
+  --smoke-3: 56, 244, 178;
+}
+
+/* Two more Day themes. They change the background tint, the accent and the
+   smoke; everything else is inherited from Daylight (the :root values). */
+[data-theme="blush"] {
+  --color-bg: #f6f0f4;
+  --color-muted: #5a5560;
+  --color-accent: #b0138f;
+  --color-accent-dark: #7d0e66;
+  --color-border: #dcd0d8;
+  --smoke-1: 176, 19, 143;
+  --smoke-2: 10, 125, 88;
+  --smoke-3: 224, 160, 0;
+}
+
+[data-theme="sunrise"] {
+  --color-bg: #f8f4e8;
+  --color-surface: #fffdf7;
+  --color-muted: #5b5646;
+  --color-accent: #8a5a00;
+  --color-accent-dark: #5f3e00;
+  --color-border: #ddd3b8;
+  --smoke-1: 224, 160, 0;
+  --smoke-2: 176, 19, 143;
+  --smoke-3: 10, 125, 88;
 }
 
 /* Base: a simple reset so padding and borders do not change element widths. */
@@ -113,14 +192,14 @@ main.wrap {
   top: -4rem;
   padding: 0.5rem 1rem;
   background: var(--color-text);
-  color: #ffffff;
+  color: var(--color-bg);
   border-radius: var(--radius);
   z-index: 10;
 }
 
 .skip-link:focus {
   top: 0.5rem;
-  color: #ffffff;
+  color: var(--color-bg);
 }
 
 /* Header and footer */
@@ -199,7 +278,7 @@ main.wrap {
   border: 2px solid var(--color-accent);
   border-radius: var(--radius);
   background: var(--color-accent);
-  color: #ffffff;
+  color: var(--on-accent);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
@@ -209,7 +288,7 @@ main.wrap {
 .button:hover {
   background: var(--color-accent-dark);
   border-color: var(--color-accent-dark);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .button-secondary {
@@ -412,7 +491,7 @@ main.wrap {
 /* The selected filter button is shown filled in. Set by assets/js/filters.js. */
 .filter-button[aria-pressed="true"] {
   background: var(--color-accent);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .repo-list {
@@ -566,4 +645,278 @@ html:has(.lightbox[open]) {
   margin: auto; /* centred when smaller than the stage, scrollable when larger */
   background: #ffffff;
   cursor: default;
+}
+
+/* Theme switcher (top left of the header). Built by base.njk, run by theme-switch.js. */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-switch {
+  position: relative;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+}
+
+/* Moon on a light theme (click goes dark), sun on a dark theme (click goes light). */
+.icon-sun {
+  display: none;
+}
+
+[data-theme="mint"] .icon-sun,
+[data-theme="magenta"] .icon-sun,
+[data-theme="amber"] .icon-sun {
+  display: block;
+}
+
+[data-theme="mint"] .icon-moon,
+[data-theme="magenta"] .icon-moon,
+[data-theme="amber"] .icon-moon {
+  display: none;
+}
+
+/* The menu opens on hover, on keyboard focus, and after a tap on touch screens.
+   The padding-top makes the gap under the button part of the hover area. */
+.theme-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  padding-top: 0.5rem;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out, visibility 0.15s;
+}
+
+.theme-menu > * {
+  background: var(--color-surface);
+}
+
+.theme-switch:hover:not(.is-closed) .theme-menu,
+.theme-switch:has(:focus-visible):not(.is-closed) .theme-menu,
+.theme-switch.is-open .theme-menu {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.theme-menu-title {
+  margin: 0;
+  padding: 0.625rem 0.75rem 0.25rem;
+  border: 1px solid var(--color-border);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+
+/* The Dark | Day tabs under the menu title. */
+.theme-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0 0.75rem;
+  border-right: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+}
+
+.theme-tab {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-tab:hover {
+  color: var(--color-text);
+}
+
+.theme-tab[aria-selected="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.theme-options[hidden] {
+  display: none;
+}
+
+.theme-options {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.75rem;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+}
+
+/* Each box shows the theme: its background colour with an accent corner. */
+.theme-swatch {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--sw-bg) 55%, var(--sw-accent) 55%);
+  cursor: pointer;
+}
+
+.theme-swatch[data-theme-choice="mint"] {
+  --sw-bg: #1f2024;
+  --sw-accent: #38f4b2;
+}
+
+.theme-swatch[data-theme-choice="magenta"] {
+  --sw-bg: #1f2024;
+  --sw-accent: #ff4fd8;
+}
+
+.theme-swatch[data-theme-choice="amber"] {
+  --sw-bg: #1f2024;
+  --sw-accent: #ffd84d;
+}
+
+.theme-swatch[data-theme-choice="daylight"] {
+  --sw-bg: #f3f3f1;
+  --sw-accent: #0a7d58;
+}
+
+.theme-swatch[data-theme-choice="blush"] {
+  --sw-bg: #f6f0f4;
+  --sw-accent: #b0138f;
+}
+
+.theme-swatch[data-theme-choice="sunrise"] {
+  --sw-bg: #f8f4e8;
+  --sw-accent: #8a5a00;
+}
+
+.theme-swatch[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-accent);
+}
+
+/* The theme name appears under the box on hover and keyboard focus. */
+.theme-swatch::after {
+  content: attr(data-name);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.12s;
+}
+
+.theme-swatch:hover::after,
+.theme-swatch:focus-visible::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-menu {
+    transition: none;
+  }
+}
+
+/* Hover ring (hover-cursor.js). 45px: half the 90px ring on magnito.bg. */
+.hover-cursor {
+  --cursor-size: 45px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  margin: calc(var(--cursor-size) / -2) 0 0 calc(var(--cursor-size) / -2);
+  border: 1px solid var(--cursor-ring);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cursor-ring) 10%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2147483645;
+  will-change: transform;
+  transition: opacity 0.3s ease-out;
+}
+
+.hover-cursor.is-shown {
+  opacity: 1;
+}
+
+.hover-cursor::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--cursor-ring);
+  border-radius: 50%;
+  opacity: 0;
+  animation: hover-cursor-pulse 3s ease-out infinite;
+}
+
+.hover-cursor:not(.is-shown)::before {
+  animation-play-state: paused;
+}
+
+@keyframes hover-cursor-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-cursor::before {
+    animation: none;
+  }
+}
+
+/* Smoke trail (smoke-trail.js): a full-page canvas that never takes clicks. */
+.smoke-trail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2147483644;
 }
