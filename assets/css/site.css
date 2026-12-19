@@ -611,3 +611,193 @@ html:has(.lightbox[open]) {
   background: #ffffff;
   cursor: default;
 }
+
+/* Theme switcher (top left of the header). Built by base.njk, run by theme-switch.js. */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-switch {
+  position: relative;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+}
+
+/* Moon on a light theme (click goes dark), sun on a dark theme (click goes light). */
+.icon-sun {
+  display: none;
+}
+
+[data-theme="mint"] .icon-sun,
+[data-theme="magenta"] .icon-sun {
+  display: block;
+}
+
+[data-theme="mint"] .icon-moon,
+[data-theme="magenta"] .icon-moon {
+  display: none;
+}
+
+/* The menu opens on hover, on keyboard focus, and after a tap on touch screens.
+   The padding-top makes the gap under the button part of the hover area. */
+.theme-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  padding-top: 0.5rem;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out, visibility 0.15s;
+}
+
+.theme-menu > * {
+  background: var(--color-surface);
+}
+
+.theme-switch:hover:not(.is-closed) .theme-menu,
+.theme-switch:has(:focus-visible):not(.is-closed) .theme-menu,
+.theme-switch.is-open .theme-menu {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.theme-menu-title {
+  margin: 0;
+  padding: 0.625rem 0.75rem 0.25rem;
+  border: 1px solid var(--color-border);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+
+/* The Dark | Day tabs under the menu title. */
+.theme-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0 0.75rem;
+  border-right: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+}
+
+.theme-tab {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-tab:hover {
+  color: var(--color-text);
+}
+
+.theme-tab[aria-selected="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.theme-options[hidden] {
+  display: none;
+}
+
+.theme-options {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.75rem;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+}
+
+/* Each box shows the theme: its background colour with an accent corner. */
+.theme-swatch {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--sw-bg) 55%, var(--sw-accent) 55%);
+  cursor: pointer;
+}
+
+.theme-swatch[data-theme-choice="mint"] {
+  --sw-bg: #1f2024;
+  --sw-accent: #38f4b2;
+}
+
+.theme-swatch[data-theme-choice="magenta"] {
+  --sw-bg: #1f2024;
+  --sw-accent: #ff4fd8;
+}
+
+.theme-swatch[data-theme-choice="daylight"] {
+  --sw-bg: #f3f3f1;
+  --sw-accent: #0a7d58;
+}
+
+.theme-swatch[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-accent);
+}
+
+/* The theme name appears under the box on hover and keyboard focus. */
+.theme-swatch::after {
+  content: attr(data-name);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.12s;
+}
+
+.theme-swatch:hover::after,
+.theme-swatch:focus-visible::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-menu {
+    transition: none;
+  }
+}

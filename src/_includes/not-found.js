@@ -1,3 +1,13 @@
+// Apply the saved theme (same rule as assets/js/theme-init.js).
+try {
+  const saved = localStorage.getItem("theme");
+  document.documentElement.dataset.theme = ["mint", "magenta", "daylight"].includes(saved)
+    ? saved
+    : matchMedia("(prefers-color-scheme: dark)").matches ? "mint" : "daylight";
+} catch {
+  // Storage is blocked: keep the default theme.
+}
+
 // 404.html can be served at any URL depth, so its relative links may not
 // resolve. Walk up the path until the site root marker is found, then point
 // the page's base URL at it.
