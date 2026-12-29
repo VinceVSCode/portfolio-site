@@ -1141,8 +1141,7 @@ body::before {
   list-style: none;
   border: 1px solid var(--color-border);
   border-top: 0;
-  border-radius: 0 0 var(--radius) var(--radius);
-  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+  border-bottom: 0;
 }
 
 /* Each box shows the theme: its background colour with an accent corner. */
@@ -1213,6 +1212,97 @@ body::before {
 
 .theme-swatch:hover::after,
 .theme-swatch:focus-visible::after {
+  opacity: 1;
+}
+
+/* Background choice, under the theme boxes. Each tile previews its style. */
+.theme-bg-title {
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.25rem;
+  border-right: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.theme-bg {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.25rem 0.75rem 0.75rem;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+}
+
+.bg-swatch {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  background-color: var(--color-bg);
+  cursor: pointer;
+}
+
+.bg-swatch[data-bg-choice="glow"] {
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(var(--smoke-1), 0.75), transparent 70%),
+    radial-gradient(circle at 100% 100%, rgba(var(--smoke-2), 0.6), transparent 70%);
+}
+
+.bg-swatch[data-bg-choice="grid"] {
+  background-image:
+    linear-gradient(to right, var(--color-muted) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-muted) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.bg-swatch[data-bg-choice="dots"] {
+  background-image: radial-gradient(var(--color-muted) 1.2px, transparent 1.6px);
+  background-size: 7px 7px;
+}
+
+.bg-swatch[data-bg-choice="aurora"] {
+  background-image:
+    radial-gradient(circle at 25% 30%, rgba(var(--smoke-1), 0.8), transparent 60%),
+    radial-gradient(circle at 80% 25%, rgba(var(--smoke-2), 0.7), transparent 60%),
+    radial-gradient(circle at 55% 90%, rgba(var(--smoke-3), 0.7), transparent 60%);
+}
+
+.bg-swatch[data-bg-choice="spotlight"] {
+  background-image: radial-gradient(circle at 60% 40%, rgba(var(--smoke-1), 0.85), transparent 55%);
+}
+
+.bg-swatch[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-accent);
+}
+
+.bg-swatch::after {
+  content: attr(data-name);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.12s;
+}
+
+.bg-swatch:hover::after,
+.bg-swatch:focus-visible::after {
   opacity: 1;
 }
 

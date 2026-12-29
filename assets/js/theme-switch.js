@@ -1,6 +1,7 @@
 // Theme switcher in the header. Clicking the button flips between dark and
-// light. Hovering (or keyboard focus) opens a menu to pick a theme directly.
-// The choice is saved in localStorage; theme-init.js applies it on the next page.
+// light. Hovering (or keyboard focus) opens a menu to pick a theme directly,
+// and a page background style. Both choices are saved in localStorage;
+// theme-init.js applies them on the next page.
 const THEMES = {
   mint: "dark",
   magenta: "dark",
@@ -9,6 +10,7 @@ const THEMES = {
   blush: "light",
   sunrise: "light",
 };
+const BACKGROUNDS = ["plain", "glow", "grid", "dots", "aurora", "spotlight"];
 const root = document.documentElement;
 const wrapper = document.querySelector(".theme-switch");
 
@@ -18,6 +20,7 @@ if (wrapper) {
   const swatches = [...wrapper.querySelectorAll("[data-theme-choice]")];
   const tabs = [...wrapper.querySelectorAll("[data-theme-tab]")];
   const panels = [...wrapper.querySelectorAll("[data-theme-panel]")];
+  const bgSwatches = [...wrapper.querySelectorAll("[data-bg-choice]")];
 
   const read = (key) => {
     try {
@@ -66,6 +69,21 @@ if (wrapper) {
     if (THEMES[theme] === "dark") write("theme-dark", theme);
   }
 
+  // Page background style. theme-init.js applied the saved one before the page painted.
+  function showBackground(name) {
+    root.dataset.bg = name;
+    for (const swatch of bgSwatches) {
+      swatch.setAttribute("aria-pressed", String(swatch.dataset.bgChoice === name));
+    }
+  }
+
+  for (const swatch of bgSwatches) {
+    swatch.addEventListener("click", () => {
+      showBackground(swatch.dataset.bgChoice);
+      write("background", swatch.dataset.bgChoice);
+    });
+  }
+
   toggle.addEventListener("click", (event) => {
     choose(THEMES[current()] === "dark" ? "daylight" : lastDark);
     // Touch screens have no hover: a tap also opens the menu.
@@ -102,5 +120,6 @@ if (wrapper) {
   wrapper.addEventListener("pointerleave", () => wrapper.classList.remove("is-closed"));
 
   show(current());
+  showBackground(BACKGROUNDS.includes(root.dataset.bg) ? root.dataset.bg : "plain");
   wrapper.hidden = false;
 }
