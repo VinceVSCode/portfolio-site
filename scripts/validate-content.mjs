@@ -1,9 +1,9 @@
 // Validates content files (FR-10): JSON against the schemas in data/schema/,
 // and Markdown case studies for required front matter and sections (FR-3).
 //
-// Run with "npm run validate:content". It is the first step of "npm run check".
-// It exits with a failure code and lists every problem it finds, so a broken
-// data file is caught before the site is built.
+// Run with "npm run validate:content". In "npm run check" it runs after the
+// unit tests (npm test). It exits with a failure code and lists every problem
+// it finds, so a broken data file is caught before the site is built.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import Ajv from "ajv";

@@ -155,7 +155,8 @@ export async function fetchManifests(user, { fetchImpl, token, thumbnailDir, log
 // The entry point used by data/catalog.js. Returns a list of
 // { manifest, repoName, createdAt, thumbnail }, where thumbnail is a site path
 // such as "assets/img/manifests/sd-01.png", or null.
-// Never throws: on any failure it falls back to the last saved copy, or [].
+// Does not throw for GitHub or network problems: on any such failure it falls
+// back to the last saved copy, or to [].
 export async function loadManifests(user, options = {}) {
   const {
     env = process.env,

@@ -3,9 +3,9 @@
 //
 // - An entry in data/projects.json with the same `id` as a manifest is
 //   updated from the manifest: title, summary, skills (tags), track
-//   (category), repository link and demo link. The entry keeps its site-only
-//   fields: slug, featured, caseStudy, demo, hidden, status, and its own
-//   image if the manifest has none.
+//   (category), repository link (codeUrl) and live demo link (demoUrl).
+//   The entry keeps its site-only fields: slug, featured, caseStudy, demo,
+//   hidden, status, and its own image if the manifest has none.
 // - Entries without a matching manifest are listed as they are.
 // - Manifests without an entry are added after them: the numbered projects
 //   (sd-01, ml-02, ...) first, then earlier work, newest repository first.
