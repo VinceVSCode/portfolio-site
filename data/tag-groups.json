@@ -1,0 +1,17 @@
+{
+  "Languages": ["Python", "Java", "JavaScript", "TypeScript", "SQL", "HTML", "CSS"],
+  "Backend and APIs": [
+    "FastAPI", "Django", "Django REST Framework", "Express", "Node.js", "Spring Boot",
+    "Spring Security", "REST APIs", "Pydantic", "SQLAlchemy", "Alembic", "PostgreSQL",
+    "Authentication", "Secrets Management"
+  ],
+  "Data and machine learning": [
+    "pandas", "Pandas", "scikit-learn", "TensorFlow", "Hugging Face Transformers", "NLP",
+    "Fine-Tuning", "Tokenization", "Text Classification", "Evaluation Metrics",
+    "Cross-Validation", "Feature Engineering", "Exploratory Data Analysis",
+    "Computer Vision", "Mask R-CNN", "Machine Learning", "Jupyter"
+  ],
+  "Frontend": ["React", "State Management", "Frontend Testing"],
+  "Tools and quality": ["Git", "GitHub Actions", "CI/CD", "Docker", "Unit Testing", "Code Quality", "CLI design"],
+  "Core concepts": ["OOP", "UML", "asyncio", "Concurrency", "Collections", "File I/O"]
+}

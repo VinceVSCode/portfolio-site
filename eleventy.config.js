@@ -82,6 +82,29 @@ export default function (eleventyConfig) {
     )
   );
 
+  // Technologies used by the given projects, split into the groups of
+  // data/tag-groups.json, for the two-pane technology menu on the projects
+  // page. Groups with no technology in use are left out; technologies that no
+  // group lists go into a final "Other" group.
+  const tagGroups = JSON.parse(readFileSync("data/tag-groups.json", "utf8"));
+  eleventyConfig.addFilter("tagGroups", (projects) => {
+    const used = new Set();
+    for (const project of projects || []) {
+      for (const tag of project.tags || []) used.add(tag);
+    }
+    const byName = (a, b) => a.localeCompare(b);
+    const groups = [];
+    const listed = new Set();
+    for (const [name, tags] of Object.entries(tagGroups)) {
+      for (const tag of tags) listed.add(tag);
+      const inUse = tags.filter((tag) => used.has(tag)).sort(byName);
+      if (inUse.length) groups.push({ name, tags: inUse });
+    }
+    const other = [...used].filter((tag) => !listed.has(tag)).sort(byName);
+    if (other.length) groups.push({ name: "Other", tags: other });
+    return groups;
+  });
+
   // Folder settings. Source lives in "." and the built site goes to _site/.
   // Pages (.njk, .md) are templates; Markdown is not run through Nunjucks, but
   // HTML pages are, so {{ }} in .njk files is processed.
