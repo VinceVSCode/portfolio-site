@@ -105,6 +105,14 @@ export default function (eleventyConfig) {
     return groups;
   });
 
+  // Every technology in use with its group name, A to Z: the options of the
+  // technology menu. Each option remembers its group so the left pane can filter.
+  eleventyConfig.addFilter("tagOptions", (projects) =>
+    eleventyConfig.getFilter("tagGroups")(projects)
+      .flatMap((group) => group.tags.map((tag) => ({ tag, group: group.name })))
+      .sort((a, b) => a.tag.localeCompare(b.tag))
+  );
+
   // Folder settings. Source lives in "." and the built site goes to _site/.
   // Pages (.njk, .md) are templates; Markdown is not run through Nunjucks, but
   // HTML pages are, so {{ }} in .njk files is processed.
