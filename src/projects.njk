@@ -2,7 +2,7 @@
 layout: base.njk
 permalink: projects/index.html
 title: Projects
-description: All projects, with filters by track and technology.
+description: All projects, with filters by interest and technology.
 scripts:
   - filters.js
   - github.js
@@ -22,8 +22,8 @@ scripts:
 
 {#- Filter bar. Hidden until filters.js runs, so it never shows without working buttons. -#}
 <div class="filters" id="project-filters" hidden>
-  <p id="track-label">Track:</p>
-  <ul class="filter-list" aria-labelledby="track-label">
+  <p id="interests-label">Interests:</p>
+  <ul class="filter-list" aria-labelledby="interests-label">
     <li><button type="button" class="filter-button" data-group="track" data-term="" aria-pressed="true">All</button></li>
     {%- for term in shown | trackTerms %}
     <li><button type="button" class="filter-button" data-group="track" data-term="{{ term }}" aria-pressed="false">{{ term }}</button></li>
