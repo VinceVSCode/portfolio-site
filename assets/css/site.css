@@ -28,6 +28,7 @@
   --smoke-1: 10, 125, 88; /* smoke trail colours, as R, G, B */
   --smoke-2: 214, 51, 170;
   --smoke-3: 224, 160, 0;
+  --bg-strength: 0.13; /* how strong the page background styles are */
   --radius: 8px;
   --max-width: 68rem;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -50,6 +51,7 @@
   --color-early-graduate-bg: #333436;
   --color-early-graduate-text: #e5e5e5;
   --on-accent: #1f2024;
+  --bg-strength: 0.17;
   color-scheme: dark;
 }
 
@@ -927,6 +929,92 @@ html:has(.lightbox[open]) {
   cursor: default;
 }
 
+/* Page background styles. The visitor picks one in the theme menu; theme-init.js
+   puts the choice in data-bg on <html>. Every style is drawn on body::before, a
+   fixed layer behind the page, from the current theme's colours (--smoke-1/2/3,
+   --color-text), so each one follows the theme. "plain" draws nothing. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: none;
+  pointer-events: none;
+}
+
+[data-bg="glow"] body::before,
+[data-bg="grid"] body::before,
+[data-bg="dots"] body::before,
+[data-bg="aurora"] body::before,
+[data-bg="spotlight"] body::before {
+  display: block;
+}
+
+/* Glow: soft colour washes in two corners. */
+[data-bg="glow"] body::before {
+  background:
+    radial-gradient(52rem 34rem at 8% -8%, rgba(var(--smoke-1), var(--bg-strength)), transparent 65%),
+    radial-gradient(46rem 32rem at 100% 4%, rgba(var(--smoke-2), calc(var(--bg-strength) * 0.8)), transparent 65%),
+    radial-gradient(40rem 28rem at 50% 108%, rgba(var(--smoke-3), calc(var(--bg-strength) * 0.7)), transparent 65%);
+}
+
+/* Grid: fine lines that fade out towards the bottom. */
+[data-bg="grid"] body::before {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-text) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-text) 9%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 25%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 25%, transparent 100%);
+}
+
+/* Dots: a dotted sheet, fading the same way. */
+[data-bg="dots"] body::before {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-text) 20%, transparent) 1.2px, transparent 1.6px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 25%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 25%, transparent 100%);
+}
+
+/* Aurora: large colour washes that drift slowly. Still when motion is reduced. */
+[data-bg="aurora"] body::before {
+  inset: -25%;
+  background:
+    radial-gradient(40rem 26rem at 20% 25%, rgba(var(--smoke-1), calc(var(--bg-strength) * 1.3)), transparent 65%),
+    radial-gradient(36rem 28rem at 78% 18%, rgba(var(--smoke-2), var(--bg-strength)), transparent 65%),
+    radial-gradient(44rem 26rem at 52% 82%, rgba(var(--smoke-3), calc(var(--bg-strength) * 0.9)), transparent 65%);
+  animation: aurora-drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes aurora-drift {
+  from {
+    transform: translate3d(-3%, 2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, -3%, 0) scale(1.1);
+  }
+}
+
+/* Spotlight: a light that follows the pointer (position set by spotlight.js). */
+[data-bg="spotlight"] body::before {
+  background:
+    radial-gradient(26rem circle at var(--mx, 50%) var(--my, 30%), rgba(var(--smoke-1), calc(var(--bg-strength) * 1.5)), transparent 70%),
+    radial-gradient(60rem circle at var(--mx, 50%) var(--my, 30%), rgba(var(--smoke-2), calc(var(--bg-strength) * 0.5)), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-bg="aurora"] body::before {
+    animation: none;
+  }
+}
+
+@media print {
+  body::before {
+    display: none !important;
+  }
+}
+
 /* Theme switcher (top left of the header). Built by base.njk, run by theme-switch.js. */
 
 .brand {
@@ -1053,8 +1141,7 @@ html:has(.lightbox[open]) {
   list-style: none;
   border: 1px solid var(--color-border);
   border-top: 0;
-  border-radius: 0 0 var(--radius) var(--radius);
-  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+  border-bottom: 0;
 }
 
 /* Each box shows the theme: its background colour with an accent corner. */
@@ -1125,6 +1212,97 @@ html:has(.lightbox[open]) {
 
 .theme-swatch:hover::after,
 .theme-swatch:focus-visible::after {
+  opacity: 1;
+}
+
+/* Background choice, under the theme boxes. Each tile previews its style. */
+.theme-bg-title {
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.25rem;
+  border-right: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.theme-bg {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.25rem 0.75rem 0.75rem;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+}
+
+.bg-swatch {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  background-color: var(--color-bg);
+  cursor: pointer;
+}
+
+.bg-swatch[data-bg-choice="glow"] {
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(var(--smoke-1), 0.75), transparent 70%),
+    radial-gradient(circle at 100% 100%, rgba(var(--smoke-2), 0.6), transparent 70%);
+}
+
+.bg-swatch[data-bg-choice="grid"] {
+  background-image:
+    linear-gradient(to right, var(--color-muted) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-muted) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.bg-swatch[data-bg-choice="dots"] {
+  background-image: radial-gradient(var(--color-muted) 1.2px, transparent 1.6px);
+  background-size: 7px 7px;
+}
+
+.bg-swatch[data-bg-choice="aurora"] {
+  background-image:
+    radial-gradient(circle at 25% 30%, rgba(var(--smoke-1), 0.8), transparent 60%),
+    radial-gradient(circle at 80% 25%, rgba(var(--smoke-2), 0.7), transparent 60%),
+    radial-gradient(circle at 55% 90%, rgba(var(--smoke-3), 0.7), transparent 60%);
+}
+
+.bg-swatch[data-bg-choice="spotlight"] {
+  background-image: radial-gradient(circle at 60% 40%, rgba(var(--smoke-1), 0.85), transparent 55%);
+}
+
+.bg-swatch[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-accent);
+}
+
+.bg-swatch::after {
+  content: attr(data-name);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.12s;
+}
+
+.bg-swatch:hover::after,
+.bg-swatch:focus-visible::after {
   opacity: 1;
 }
 
