@@ -30,7 +30,7 @@ const ajv = new Ajv({ allErrors: true }); // allErrors: report all schema proble
 
 // Step 1: check each JSON data file against its JSON Schema.
 const data = {};
-for (const name of ["site", "projects", "demos"]) {
+for (const name of ["site", "projects", "demos", "tag-groups"]) {
   const file = `data/${name}.json`;
   try {
     data[name] = readJson(file);
@@ -49,6 +49,19 @@ for (const name of ["site", "projects", "demos"]) {
 // Use empty lists if a file failed to load, so the checks below still run.
 const projects = Array.isArray(data.projects) ? data.projects : [];
 const demos = Array.isArray(data.demos) ? data.demos : [];
+
+// A technology may sit in one group only; otherwise it would be listed twice in the menu.
+if (data["tag-groups"] && typeof data["tag-groups"] === "object") {
+  const owner = new Map();
+  for (const [group, tags] of Object.entries(data["tag-groups"])) {
+    for (const tag of Array.isArray(tags) ? tags : []) {
+      if (owner.has(tag)) {
+        errors.push(`data/tag-groups.json: "${tag}" is in both "${owner.get(tag)}" and "${group}"`);
+      }
+      owner.set(tag, group);
+    }
+  }
+}
 
 // Step 2: slugs are used as IDs in URLs and file names, so they must be unique
 // within each list.
@@ -123,4 +136,4 @@ if (errors.length) {
   for (const message of errors) console.error(`  - ${message}`);
   process.exit(1);
 }
-console.log(`Content is valid: 3 JSON files, ${caseStudies.length} case studies.`);
+console.log(`Content is valid: 4 JSON files, ${caseStudies.length} case studies.`);
