@@ -8,3 +8,5 @@ demos/
 assets/
 scripts/
 .cache/
+# Tool folders on this machine (for example editor worktrees); never part of the site.
+.claude/
