@@ -81,7 +81,7 @@ On each user's 10 latest ratings:
 - Matrix factorization predicts stars best but ranks worst: it is trained for the stars of films people chose to rate, not for which films they choose next, and its top films are less-watched ones.
 - The explorer's films were liked 5.05% of the time, more than any single model's suggestions.
 
-![The app: hovering a card shows which model suggested the film and why; the question mark explains the explorer](../assets/img/projects/ml-04/demo.png)
+![The app: a clicked card keeps its popup open, with a darker frame, saying which model suggested the film and why; the question mark explains the explorer](../assets/img/projects/ml-04/demo.png)
 
 ## What I learned
 
