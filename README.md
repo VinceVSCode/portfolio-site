@@ -66,7 +66,7 @@ Notes:
 - **CV.** Put the PDF in `assets/files/` and set `cvFile` in `data/site.json`. If `cvFile` is left out, the site shows no CV link.
 - **Add a project.** Usually nothing to do here: see "Project list" below. Add an entry to `data/projects.json` only to give a project a case study, a demo, a status note, or a place on the home page (`featured`).
 - **Project images.** Put a project's images in `assets/img/projects/<id>/` (for example `assets/img/projects/sd-01/`). To show one on the card, set `thumbnail` to its path and `thumbnailAlt` to a short description. The card image should be 1200×630 pixels. In a case study, link an image as `../assets/img/projects/<id>/<file>`.
-- **Project status.** Set `status` on a project (for example `"Pending quality review"`) to show a short note on its card and case study. `"Complete"` is shown in green, any other value in yellow. Remove the line when it no longer applies.
+- **Project status.** Set `status` on a project (for example `"Pending quality review"`) to show a short note on its card and case study. `"Complete"` is shown in green, `"Early Graduate"` in gray, and any other value in yellow. Remove the line when it no longer applies.
 - **Hide a project or a demo.** Set `"hidden": true` on its entry. A hidden project has no card and no case study page; a hidden demo is not listed and its folder is not published. The two placeholder projects and the sample demo are hidden. A page with nothing to list shows a short message instead.
 - **Add a case study.** Create `content/projects/<slug>.md`, with the same slug as the project, and set `caseStudy` to `true` on the project. The file needs `title` and `summary` in its front matter and these seven headings: `## Problem`, `## Approach`, `## Execution instructions`, `## Tech stack`, `## Challenges and solutions`, `## Results`, `## What I learned`. Give every image alt text.
 - **Add a demo.** Create a folder `demos/<slug>/` with its own `index.html`, scripts and styles, and add an entry to `data/demos.json`. Each demo is self-contained. To remove a demo, delete its folder and its entry. `demos/sample-sort/` is a placeholder to copy from.
@@ -77,13 +77,14 @@ Notes:
 ```
 portfolio-site/
 ├── data/                  # content: site.json, projects.json, demos.json
-│   └── schema/            # JSON schemas used by the content check
+│   ├── catalog.js         # merges projects.json with the GitHub manifests
+│   └── schema/            # JSON schemas used by the content check and manifest fetch
 ├── content/projects/      # content: one Markdown file per case study
 ├── src/                   # page templates and layouts (Nunjucks)
 │   └── _includes/
 ├── assets/                # CSS, JavaScript, images, CV (copied as they are)
 ├── demos/<slug>/          # self-contained demos (copied as they are)
-├── scripts/               # content and link checks
+├── scripts/               # content and link checks; lib/ builds the project list from GitHub
 ├── docs/projects/         # plan for the 24 projects to showcase (not published)
 ├── .github/workflows/     # deploy and pull request preview workflows
 ├── eleventy.config.js

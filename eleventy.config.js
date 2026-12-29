@@ -83,8 +83,9 @@ export default function (eleventyConfig) {
   );
 
   // Folder settings. Source lives in "." and the built site goes to _site/.
-  // Pages (.njk, .md) are templates; Markdown is not run through Nunjucks, but
-  // HTML pages are, so {{ }} in .njk files is processed.
+  // Page files ending in .njk or .md are picked up as pages. Nunjucks runs on
+  // .njk files, so {{ }} there is processed; Markdown bodies are not run through
+  // Nunjucks (markdownTemplateEngine is false).
   return {
     dir: {
       input: ".",
