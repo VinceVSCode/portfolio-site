@@ -8,6 +8,16 @@ try {
   // Storage is blocked: keep the default theme.
 }
 
+// Apply the saved page background style (same rule as assets/js/theme-init.js).
+try {
+  const saved = localStorage.getItem("background");
+  document.documentElement.dataset.bg = ["glow", "grid", "dots", "aurora", "spotlight"].includes(saved)
+    ? saved
+    : "plain";
+} catch {
+  document.documentElement.dataset.bg = "plain";
+}
+
 // 404.html can be served at any URL depth, so its relative links may not
 // resolve. Walk up the path until the site root marker is found, then point
 // the page's base URL at it.
