@@ -75,6 +75,21 @@
     "codeUrl": "https://github.com/VinceVSCode/ml-03-sentiment-transformer"
   },
   {
+    "slug": "ml-04-movie-recommender",
+    "id": "ml-04",
+    "title": "Movie Recommender",
+    "summary": "Film suggestions from MovieLens 1M: popularity, item-item, NumPy matrix factorization and a genre explorer, ranked on a temporal split, in a FastAPI app.",
+    "category": "Machine learning",
+    "tags": ["Recommender Systems", "Collaborative Filtering", "Matrix Factorization", "Ranking Metrics", "Pandas", "FastAPI"],
+    "featured": true,
+    "caseStudy": true,
+    "status": "Pending quality review",
+    "thumbnail": "assets/img/projects/ml-04/thumbnail.png",
+    "thumbnailAlt": "The app's suggestions for user 1: eight films as cards with their genres, average stars and number of ratings.",
+    "repo": "ml-04-movie-recommender",
+    "codeUrl": "https://github.com/VinceVSCode/ml-04-movie-recommender"
+  },
+  {
     "slug": "placeholder-project-one",
     "hidden": true,
     "title": "[PROJECT ONE TITLE]",
