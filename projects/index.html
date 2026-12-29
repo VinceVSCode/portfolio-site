@@ -6,9 +6,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Projects | Themis Sarafidis</title>
-  <meta name="description" content="All projects, with filters by track and technology.">
+  <meta name="description" content="All projects, with filters by interest and technology.">
   <meta property="og:title" content="Projects | Themis Sarafidis">
-  <meta property="og:description" content="All projects, with filters by track and technology.">
+  <meta property="og:description" content="All projects, with filters by interest and technology.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Themis Sarafidis">
   <link rel="stylesheet" href="../assets/css/site.css">
@@ -58,70 +58,96 @@
   </header>
   <main id="main" class="wrap">
     <h1>Projects</h1><div class="filters" id="project-filters" hidden>
-  <p id="track-label">Track:</p>
-  <ul class="filter-list" aria-labelledby="track-label">
+  <p id="interests-label">Interests:</p>
+  <ul class="filter-list" aria-labelledby="interests-label">
     <li><button type="button" class="filter-button" data-group="track" data-term="" aria-pressed="true">All</button></li>
     <li><button type="button" class="filter-button" data-group="track" data-term="Machine learning" aria-pressed="false">Machine learning</button></li>
     <li><button type="button" class="filter-button" data-group="track" data-term="Software development" aria-pressed="false">Software development</button></li>
-  </ul>
-  <p id="filters-label">Technology:</p>
-  <ul class="filter-list" aria-labelledby="filters-label">
-    <li><button type="button" class="filter-button" data-group="tag" data-term="" aria-pressed="true">All</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Alembic" aria-pressed="false">Alembic</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="asyncio" aria-pressed="false">asyncio</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Authentication" aria-pressed="false">Authentication</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="CI/CD" aria-pressed="false">CI/CD</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="CLI design" aria-pressed="false">CLI design</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Code Quality" aria-pressed="false">Code Quality</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Collections" aria-pressed="false">Collections</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Computer Vision" aria-pressed="false">Computer Vision</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Concurrency" aria-pressed="false">Concurrency</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Cross-Validation" aria-pressed="false">Cross-Validation</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="CSS" aria-pressed="false">CSS</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Django" aria-pressed="false">Django</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Django REST Framework" aria-pressed="false">Django REST Framework</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Docker" aria-pressed="false">Docker</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Evaluation Metrics" aria-pressed="false">Evaluation Metrics</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Exploratory Data Analysis" aria-pressed="false">Exploratory Data Analysis</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Express" aria-pressed="false">Express</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="FastAPI" aria-pressed="false">FastAPI</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Feature Engineering" aria-pressed="false">Feature Engineering</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="File I/O" aria-pressed="false">File I/O</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Fine-Tuning" aria-pressed="false">Fine-Tuning</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Frontend Testing" aria-pressed="false">Frontend Testing</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Git" aria-pressed="false">Git</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="GitHub Actions" aria-pressed="false">GitHub Actions</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="HTML" aria-pressed="false">HTML</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Hugging Face Transformers" aria-pressed="false">Hugging Face Transformers</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Java" aria-pressed="false">Java</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="JavaScript" aria-pressed="false">JavaScript</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Jupyter" aria-pressed="false">Jupyter</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Machine Learning" aria-pressed="false">Machine Learning</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Mask R-CNN" aria-pressed="false">Mask R-CNN</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="NLP" aria-pressed="false">NLP</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Node.js" aria-pressed="false">Node.js</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="OOP" aria-pressed="false">OOP</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="pandas" aria-pressed="false">pandas</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Pandas" aria-pressed="false">Pandas</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="PostgreSQL" aria-pressed="false">PostgreSQL</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Pydantic" aria-pressed="false">Pydantic</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Python" aria-pressed="false">Python</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="React" aria-pressed="false">React</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="REST APIs" aria-pressed="false">REST APIs</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="scikit-learn" aria-pressed="false">scikit-learn</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Secrets Management" aria-pressed="false">Secrets Management</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Spring Boot" aria-pressed="false">Spring Boot</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Spring Security" aria-pressed="false">Spring Security</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="SQL" aria-pressed="false">SQL</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="SQLAlchemy" aria-pressed="false">SQLAlchemy</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="State Management" aria-pressed="false">State Management</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="TensorFlow" aria-pressed="false">TensorFlow</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Text Classification" aria-pressed="false">Text Classification</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Tokenization" aria-pressed="false">Tokenization</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="TypeScript" aria-pressed="false">TypeScript</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="UML" aria-pressed="false">UML</button></li>
-    <li><button type="button" class="filter-button" data-group="tag" data-term="Unit Testing" aria-pressed="false">Unit Testing</button></li>
-  </ul>
+  </ul><div class="tag-picker" id="tag-picker">
+    <label class="filter-label" for="tag-input">Technology:</label>
+    <div class="picker-field">
+      <svg class="picker-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="tag-input" class="picker-input" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-expanded="false" aria-controls="tag-list" aria-autocomplete="list" placeholder="Search technologies">
+      <button type="button" class="picker-toggle" tabindex="-1" aria-label="Show all technologies">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="picker-pop" hidden>
+        <div class="picker-body">
+          <nav class="picker-nav" aria-label="Technology groups">
+            <button type="button" class="picker-nav-item" data-pane="All" tabindex="-1" aria-pressed="true"><span>All</span><span class="picker-nav-count">54</span></button>
+            <button type="button" class="picker-nav-item" data-pane="Languages" tabindex="-1" aria-pressed="false"><span>Languages</span><span class="picker-nav-count">7</span></button>
+            <button type="button" class="picker-nav-item" data-pane="Backend and APIs" tabindex="-1" aria-pressed="false"><span>Backend and APIs</span><span class="picker-nav-count">14</span></button>
+            <button type="button" class="picker-nav-item" data-pane="Data and machine learning" tabindex="-1" aria-pressed="false"><span>Data and machine learning</span><span class="picker-nav-count">17</span></button>
+            <button type="button" class="picker-nav-item" data-pane="Frontend" tabindex="-1" aria-pressed="false"><span>Frontend</span><span class="picker-nav-count">3</span></button>
+            <button type="button" class="picker-nav-item" data-pane="Tools and quality" tabindex="-1" aria-pressed="false"><span>Tools and quality</span><span class="picker-nav-count">7</span></button>
+            <button type="button" class="picker-nav-item" data-pane="Core concepts" tabindex="-1" aria-pressed="false"><span>Core concepts</span><span class="picker-nav-count">6</span></button>
+          </nav>
+          <div class="picker-scroll">
+            <!-- [html-validate-disable prefer-native-element -- a searchable multi-select menu needs the ARIA listbox pattern; a native select cannot be searched or styled in two panes] -->
+            <ul class="picker-list" id="tag-list" role="listbox" aria-multiselectable="true" aria-label="Technologies">
+              <li class="picker-option" id="tag-option-1" role="option" aria-selected="false" data-tag="Alembic" data-group="Backend and APIs"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Alembic</span></li>
+              <li class="picker-option" id="tag-option-2" role="option" aria-selected="false" data-tag="asyncio" data-group="Core concepts"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">asyncio</span></li>
+              <li class="picker-option" id="tag-option-3" role="option" aria-selected="false" data-tag="Authentication" data-group="Backend and APIs"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Authentication</span></li>
+              <li class="picker-option" id="tag-option-4" role="option" aria-selected="false" data-tag="CI/CD" data-group="Tools and quality"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">CI/CD</span></li>
+              <li class="picker-option" id="tag-option-5" role="option" aria-selected="false" data-tag="CLI design" data-group="Tools and quality"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">CLI design</span></li>
+              <li class="picker-option" id="tag-option-6" role="option" aria-selected="false" data-tag="Code Quality" data-group="Tools and quality"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Code Quality</span></li>
+              <li class="picker-option" id="tag-option-7" role="option" aria-selected="false" data-tag="Collections" data-group="Core concepts"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Collections</span></li>
+              <li class="picker-option" id="tag-option-8" role="option" aria-selected="false" data-tag="Computer Vision" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Computer Vision</span></li>
+              <li class="picker-option" id="tag-option-9" role="option" aria-selected="false" data-tag="Concurrency" data-group="Core concepts"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Concurrency</span></li>
+              <li class="picker-option" id="tag-option-10" role="option" aria-selected="false" data-tag="Cross-Validation" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Cross-Validation</span></li>
+              <li class="picker-option" id="tag-option-11" role="option" aria-selected="false" data-tag="CSS" data-group="Languages"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">CSS</span></li>
+              <li class="picker-option" id="tag-option-12" role="option" aria-selected="false" data-tag="Django" data-group="Backend and APIs"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Django</span></li>
+              <li class="picker-option" id="tag-option-13" role="option" aria-selected="false" data-tag="Django REST Framework" data-group="Backend and APIs"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Django REST Framework</span></li>
+              <li class="picker-option" id="tag-option-14" role="option" aria-selected="false" data-tag="Docker" data-group="Tools and quality"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Docker</span></li>
+              <li class="picker-option" id="tag-option-15" role="option" aria-selected="false" data-tag="Evaluation Metrics" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Evaluation Metrics</span></li>
+              <li class="picker-option" id="tag-option-16" role="option" aria-selected="false" data-tag="Exploratory Data Analysis" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Exploratory Data Analysis</span></li>
+              <li class="picker-option" id="tag-option-17" role="option" aria-selected="false" data-tag="Express" data-group="Backend and APIs"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Express</span></li>
+              <li class="picker-option" id="tag-option-18" role="option" aria-selected="false" data-tag="FastAPI" data-group="Backend and APIs"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">FastAPI</span></li>
+              <li class="picker-option" id="tag-option-19" role="option" aria-selected="false" data-tag="Feature Engineering" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Feature Engineering</span></li>
+              <li class="picker-option" id="tag-option-20" role="option" aria-selected="false" data-tag="File I/O" data-group="Core concepts"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">File I/O</span></li>
+              <li class="picker-option" id="tag-option-21" role="option" aria-selected="false" data-tag="Fine-Tuning" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Fine-Tuning</span></li>
+              <li class="picker-option" id="tag-option-22" role="option" aria-selected="false" data-tag="Frontend Testing" data-group="Frontend"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Frontend Testing</span></li>
+              <li class="picker-option" id="tag-option-23" role="option" aria-selected="false" data-tag="Git" data-group="Tools and quality"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Git</span></li>
+              <li class="picker-option" id="tag-option-24" role="option" aria-selected="false" data-tag="GitHub Actions" data-group="Tools and quality"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">GitHub Actions</span></li>
+              <li class="picker-option" id="tag-option-25" role="option" aria-selected="false" data-tag="HTML" data-group="Languages"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">HTML</span></li>
+              <li class="picker-option" id="tag-option-26" role="option" aria-selected="false" data-tag="Hugging Face Transformers" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Hugging Face Transformers</span></li>
+              <li class="picker-option" id="tag-option-27" role="option" aria-selected="false" data-tag="Java" data-group="Languages"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Java</span></li>
+              <li class="picker-option" id="tag-option-28" role="option" aria-selected="false" data-tag="JavaScript" data-group="Languages"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">JavaScript</span></li>
+              <li class="picker-option" id="tag-option-29" role="option" aria-selected="false" data-tag="Jupyter" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Jupyter</span></li>
+              <li class="picker-option" id="tag-option-30" role="option" aria-selected="false" data-tag="Machine Learning" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Machine Learning</span></li>
+              <li class="picker-option" id="tag-option-31" role="option" aria-selected="false" data-tag="Mask R-CNN" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Mask R-CNN</span></li>
+              <li class="picker-option" id="tag-option-32" role="option" aria-selected="false" data-tag="NLP" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">NLP</span></li>
+              <li class="picker-option" id="tag-option-33" role="option" aria-selected="false" data-tag="Node.js" data-group="Backend and APIs"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Node.js</span></li>
+              <li class="picker-option" id="tag-option-34" role="option" aria-selected="false" data-tag="OOP" data-group="Core concepts"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">OOP</span></li>
+              <li class="picker-option" id="tag-option-35" role="option" aria-selected="false" data-tag="pandas" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">pandas</span></li>
+              <li class="picker-option" id="tag-option-36" role="option" aria-selected="false" data-tag="Pandas" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Pandas</span></li>
+              <li class="picker-option" id="tag-option-37" role="option" aria-selected="false" data-tag="PostgreSQL" data-group="Backend and APIs"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">PostgreSQL</span></li>
+              <li class="picker-option" id="tag-option-38" role="option" aria-selected="false" data-tag="Pydantic" data-group="Backend and APIs"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Pydantic</span></li>
+              <li class="picker-option" id="tag-option-39" role="option" aria-selected="false" data-tag="Python" data-group="Languages"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Python</span></li>
+              <li class="picker-option" id="tag-option-40" role="option" aria-selected="false" data-tag="React" data-group="Frontend"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">React</span></li>
+              <li class="picker-option" id="tag-option-41" role="option" aria-selected="false" data-tag="REST APIs" data-group="Backend and APIs"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">REST APIs</span></li>
+              <li class="picker-option" id="tag-option-42" role="option" aria-selected="false" data-tag="scikit-learn" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">scikit-learn</span></li>
+              <li class="picker-option" id="tag-option-43" role="option" aria-selected="false" data-tag="Secrets Management" data-group="Backend and APIs"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Secrets Management</span></li>
+              <li class="picker-option" id="tag-option-44" role="option" aria-selected="false" data-tag="Spring Boot" data-group="Backend and APIs"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Spring Boot</span></li>
+              <li class="picker-option" id="tag-option-45" role="option" aria-selected="false" data-tag="Spring Security" data-group="Backend and APIs"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Spring Security</span></li>
+              <li class="picker-option" id="tag-option-46" role="option" aria-selected="false" data-tag="SQL" data-group="Languages"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">SQL</span></li>
+              <li class="picker-option" id="tag-option-47" role="option" aria-selected="false" data-tag="SQLAlchemy" data-group="Backend and APIs"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">SQLAlchemy</span></li>
+              <li class="picker-option" id="tag-option-48" role="option" aria-selected="false" data-tag="State Management" data-group="Frontend"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">State Management</span></li>
+              <li class="picker-option" id="tag-option-49" role="option" aria-selected="false" data-tag="TensorFlow" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">TensorFlow</span></li>
+              <li class="picker-option" id="tag-option-50" role="option" aria-selected="false" data-tag="Text Classification" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Text Classification</span></li>
+              <li class="picker-option" id="tag-option-51" role="option" aria-selected="false" data-tag="Tokenization" data-group="Data and machine learning"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Tokenization</span></li>
+              <li class="picker-option" id="tag-option-52" role="option" aria-selected="false" data-tag="TypeScript" data-group="Languages"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">TypeScript</span></li>
+              <li class="picker-option" id="tag-option-53" role="option" aria-selected="false" data-tag="UML" data-group="Core concepts"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">UML</span></li>
+              <li class="picker-option" id="tag-option-54" role="option" aria-selected="false" data-tag="Unit Testing" data-group="Tools and quality"><span class="picker-check" aria-hidden="true"></span><span class="picker-text">Unit Testing</span></li>
+            </ul>
+            <!-- [html-validate-enable prefer-native-element] -->
+          </div>
+        </div>
+        <p class="picker-empty" hidden>No technology matches.</p>
+      </div>
+    </div>
+    <ul class="chips" id="tag-chips" aria-label="Selected technologies"></ul>
+  </div>
   <p id="filter-status" role="status" class="note"></p>
 </div>
 
