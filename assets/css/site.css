@@ -494,6 +494,286 @@ main.wrap {
   color: var(--on-accent);
 }
 
+/* Technology search on the projects page: a text box with a two-pane menu
+   (groups on the left, technologies on the right) and chips for the chosen ones.
+   Built by src/projects.njk, run by assets/js/filters.js. */
+.filter-label {
+  display: block;
+  margin: 0 0 0.5rem;
+}
+
+.tag-picker {
+  margin-bottom: 0.5rem;
+}
+
+.picker-field {
+  position: relative;
+  max-width: 40rem;
+}
+
+.picker-input {
+  width: 100%;
+  padding: 0.6rem 2.5rem 0.6rem 2.375rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.picker-input::placeholder {
+  color: var(--color-muted);
+}
+
+.picker-input:focus-visible,
+.tag-picker.is-open .picker-input {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 0;
+  border-color: var(--color-accent);
+}
+
+.picker-icon {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.75rem;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.picker-toggle {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.picker-toggle:hover {
+  color: var(--color-text);
+}
+
+.tag-picker.is-open .picker-toggle svg {
+  transform: rotate(180deg);
+}
+
+.picker-pop {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.45);
+}
+
+.picker-body {
+  display: flex;
+  min-height: 0;
+}
+
+/* Left pane: the groups. */
+.picker-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  width: 12.5rem;
+  flex: none;
+  padding: 0.375rem;
+  border-right: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 55%, var(--color-surface));
+  overflow-y: auto;
+}
+
+.picker-nav-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.625rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.picker-nav-item:hover {
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+.picker-nav-item[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.picker-nav-count {
+  opacity: 0.7;
+  font-size: 0.8125rem;
+}
+
+/* Right pane: the technologies (scrolls). */
+.picker-scroll {
+  flex: 1;
+  min-width: 0;
+  max-height: 16rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.picker-list {
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+}
+
+.picker-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.625rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.picker-option[hidden] {
+  display: none;
+}
+
+.picker-option.is-active,
+.picker-option:hover {
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+}
+
+.picker-option[aria-selected="true"] {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.picker-check {
+  width: 1rem;
+  color: var(--color-accent);
+  text-align: center;
+}
+
+.picker-empty {
+  margin: 0;
+  padding: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* Chosen technologies, below the box. The colour follows the group. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  margin: 0.625rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  --hue: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+  border: 1px solid var(--hue);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hue) 18%, var(--color-surface));
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  animation: chip-in 0.18s ease-out;
+}
+
+.chip:hover {
+  background: color-mix(in srgb, var(--hue) 32%, var(--color-surface));
+}
+
+.chip-x {
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-text) 14%, transparent);
+  line-height: 1;
+}
+
+.chip[data-group="Languages"] {
+  --hue: #4aa3ff;
+}
+
+.chip[data-group="Backend and APIs"] {
+  --hue: #34c38f;
+}
+
+.chip[data-group="Data and machine learning"] {
+  --hue: #c77dff;
+}
+
+.chip[data-group="Frontend"] {
+  --hue: #ff9f43;
+}
+
+.chip[data-group="Tools and quality"] {
+  --hue: #8a94a6;
+}
+
+.chip[data-group="Core concepts"] {
+  --hue: #e5c07b;
+}
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip {
+    animation: none;
+  }
+}
+
+/* On a narrow screen the groups sit above the technologies instead of beside them. */
+@media (max-width: 36rem) {
+  .picker-body {
+    flex-direction: column;
+  }
+
+  .picker-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .picker-scroll {
+    max-height: 12rem;
+  }
+}
+
 .repo-list {
   list-style: none;
   margin: 0 0 0.75rem;
