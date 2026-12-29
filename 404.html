@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-q20xq+QIN4r99+m67TRN/jJRDpfOZE7qKkvpyzAeVIw='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-vuYBgwFA04bAAdz5dcFNhsxRNyAHB8RTcZBu0s2A1BA='">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex">
   <title>Page not found | Themis Sarafidis</title>
@@ -53,6 +53,16 @@ try {
     : matchMedia("(prefers-color-scheme: dark)").matches ? "mint" : "daylight";
 } catch {
   // Storage is blocked: keep the default theme.
+}
+
+// Apply the saved page background style (same rule as assets/js/theme-init.js).
+try {
+  const saved = localStorage.getItem("background");
+  document.documentElement.dataset.bg = ["glow", "grid", "dots", "aurora", "spotlight"].includes(saved)
+    ? saved
+    : "plain";
+} catch {
+  document.documentElement.dataset.bg = "plain";
 }
 
 // 404.html can be served at any URL depth, so its relative links may not
